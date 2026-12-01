@@ -1,0 +1,3588 @@
+<!doctype html>
+<html lang="es" data-theme="cherry">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RedGloss // Mobile Cycle Communications System Ver. 2.000</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@600;700&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* =====================================================================
+       1. VARIABLES DE CARCASA ("COLOR VARIATION / FACEPLATE")
+       ===================================================================== */
+      :root,
+      [data-theme='cherry'] {
+        --bg-top: #1a3673;
+        --bg-mid: #4a6fa5;
+        --bg-bot: #8fa8c8;
+        --accent-primary: #d61c4e;
+        --accent-secondary: #ff2a85;
+        --accent-pop: #b8ff00;
+        --phone-body: linear-gradient(
+          145deg,
+          #ffffff 0%,
+          #ffd6e0 28%,
+          #d61c4e 72%,
+          #880e2f 100%
+        );
+        --phone-trim: #f8fafc;
+        --phone-text: #ffffff;
+        --win-bar-start: #000080;
+        --win-bar-end: #d61c4e;
+        --lcd-bg: #9ab08a;
+        --lcd-ink: #1c2b16;
+        --lcd-grid: rgba(28, 43, 22, 0.13);
+        --spec-paper: #f7f4eb;
+      }
+
+      [data-theme='titanium'] {
+        --bg-top: #102554;
+        --bg-mid: #3a6098;
+        --bg-bot: #8ca8cf;
+        --accent-primary: #1d4ed8;
+        --accent-secondary: #38bdf8;
+        --accent-pop: #e2e8f0;
+        --phone-body: linear-gradient(
+          145deg,
+          #f8fafc 0%,
+          #cbd5e1 36%,
+          #64748b 78%,
+          #334155 100%
+        );
+        --phone-trim: #e2e8f0;
+        --phone-text: #0f172a;
+        --win-bar-start: #000080;
+        --win-bar-end: #1084d0;
+        --lcd-bg: #9ab08a;
+        --lcd-ink: #16230d;
+        --lcd-grid: rgba(22, 35, 13, 0.13);
+        --spec-paper: #f4f6f9;
+      }
+
+      [data-theme='jelly'] {
+        --bg-top: #261252;
+        --bg-mid: #5b3b9c;
+        --bg-bot: #9d8cd6;
+        --accent-primary: #ff2a85;
+        --accent-secondary: #f472b6;
+        --accent-pop: #38bdf8;
+        --phone-body:
+          radial-gradient(
+            circle at 20% 20%,
+            rgba(255, 255, 255, 0.85) 1px,
+            transparent 1px
+          ),
+          radial-gradient(
+            circle at 75% 40%,
+            rgba(255, 255, 255, 0.8) 1.5px,
+            transparent 1.5px
+          ),
+          linear-gradient(
+            145deg,
+            #fbcfe8 0%,
+            #f472b6 45%,
+            #db2777 85%,
+            #9d174d 100%
+          );
+        --phone-trim: #fdf2f8;
+        --phone-text: #ffffff;
+        --win-bar-start: #4c1d95;
+        --win-bar-end: #ff2a85;
+        --lcd-bg: #a3ba92;
+        --lcd-ink: #1c2b16;
+        --lcd-grid: rgba(28, 43, 22, 0.13);
+        --spec-paper: #faf5fa;
+      }
+
+      [data-theme='nokia'] {
+        --bg-top: #143d6b;
+        --bg-mid: #2b7bb9;
+        --bg-bot: #7cc4fa;
+        --accent-primary: #d61c4e;
+        --accent-secondary: #0284c7;
+        --accent-pop: #facc15;
+        --phone-body:
+          radial-gradient(
+            circle at 18% 15%,
+            #facc15 0%,
+            #facc15 14%,
+            transparent 15%
+          ),
+          radial-gradient(
+            circle at 82% 82%,
+            #38bdf8 0%,
+            #38bdf8 18%,
+            transparent 19%
+          ),
+          linear-gradient(155deg, #d61c4e 0%, #f8fafc 48%, #0284c7 100%);
+        --phone-trim: #fef08a;
+        --phone-text: #0f172a;
+        --win-bar-start: #0369a1;
+        --win-bar-end: #d61c4e;
+        --lcd-bg: #9ab08a;
+        --lcd-ink: #1c2b16;
+        --lcd-grid: rgba(28, 43, 22, 0.13);
+        --spec-paper: #f7f4eb;
+      }
+
+      /* =====================================================================
+       2. RESET, FONDO METÁLICO AZUL ACERO, HALFTONE Y CROMO LÍQUIDO
+       ===================================================================== */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          'Plus Jakarta Sans',
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        color: #111827;
+        background: linear-gradient(
+          180deg,
+          var(--bg-top) 0%,
+          var(--bg-mid) 52%,
+          var(--bg-bot) 100%
+        );
+        min-height: 100vh;
+        padding: 14px 12px 54px;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Patrón de puntos halftone + brillos atmosféricos */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background-image:
+          radial-gradient(rgba(255, 255, 255, 0.18) 1.1px, transparent 1.1px),
+          radial-gradient(
+            circle at 14% 18%,
+            rgba(255, 255, 255, 0.26) 0%,
+            transparent 22%
+          ),
+          radial-gradient(
+            circle at 86% 12%,
+            rgba(255, 42, 133, 0.22) 0%,
+            transparent 25%
+          );
+        background-size:
+          12px 12px,
+          100% 100%,
+          100% 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .liquid-chrome-bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .chrome-star {
+        position: absolute;
+        color: #ffffff;
+        text-shadow:
+          0 0 10px #ffffff,
+          0 0 22px var(--accent-secondary);
+        animation: starPulse 3.2s infinite ease-in-out;
+        user-select: none;
+      }
+
+      @keyframes starPulse {
+        0%,
+        100% {
+          transform: scale(0.88) rotate(0deg);
+          opacity: 0.65;
+        }
+        50% {
+          transform: scale(1.2) rotate(10deg);
+          opacity: 1;
+        }
+      }
+
+      .app-shell {
+        position: relative;
+        z-index: 1;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .font-pixel {
+        font-family: 'Silkscreen', monospace;
+      }
+      .font-lcd {
+        font-family: 'VT323', monospace;
+      }
+      .font-tech {
+        font-family: 'Space Grotesk', sans-serif;
+      }
+
+      /* =====================================================================
+       3. CABECERA EDITORIAL ESTILO REVISTA TECH JAPONESA / TEEN 2000
+       ===================================================================== */
+      .magazine-header {
+        background: var(--spec-paper);
+        border: 2px solid #0f172a;
+        border-radius: 16px;
+        padding: 12px 16px;
+        margin-bottom: 16px;
+        box-shadow:
+          0 10px 26px rgba(8, 18, 48, 0.45),
+          inset 0 2px 0 #ffffff;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .mag-top-strip {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        border-bottom: 1.5px dashed #64748b;
+        padding-bottom: 7px;
+        margin-bottom: 10px;
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.62rem;
+        color: #334155;
+      }
+
+      .mag-new-badge {
+        background: #0f172a;
+        color: #ffffff;
+        padding: 2px 7px;
+        border-radius: 3px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+      }
+
+      .mag-main-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .logo-3d-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .chrome-3d-logo {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: clamp(2rem, 4.2vw, 2.95rem);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+        background: linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #e2e8f0 22%,
+          #ff85a2 42%,
+          var(--accent-primary) 56%,
+          #6b0520 78%,
+          #f8fafc 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 2px 0 #0f172a)
+          drop-shadow(0 5px 10px rgba(214, 28, 78, 0.35));
+      }
+
+      .mag-tagline {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.85rem;
+        color: #1e293b;
+        margin-top: 3px;
+      }
+
+      .mag-sub-code {
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.62rem;
+        color: var(--accent-primary);
+      }
+
+      /* Selector COLOR VARIATION / FACEPLATE */
+      .faceplate-selector-box {
+        background: #ffffff;
+        border: 1.5px dashed #475569;
+        border-radius: 10px;
+        padding: 8px 11px;
+      }
+
+      .faceplate-title {
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.6rem;
+        color: #334155;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .faceplate-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .fp-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        border: 1.5px solid #1e293b;
+        background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.6rem;
+        font-weight: 700;
+        color: #0f172a;
+        cursor: pointer;
+        transition: transform 0.1s;
+      }
+
+      .fp-btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .fp-btn.active {
+        background: #0f172a;
+        color: #ffffff;
+        box-shadow: 0 0 0 2px var(--accent-secondary);
+      }
+
+      .fp-swatch {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 1px solid #0f172a;
+      }
+
+      /* =====================================================================
+       4. GRID PRINCIPAL (GADGET + WIN98 A LA IZQUIERDA | CONTENIDO A LA DERECHA)
+       ===================================================================== */
+      .main-layout {
+        display: grid;
+        grid-template-columns: 345px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      @media (max-width: 940px) {
+        .main-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* =====================================================================
+       5. GADGET INTERACTIVO "REDGLOSS CMD-28"
+       ===================================================================== */
+      .cmd28-phone {
+        background: var(--phone-body);
+        background-size:
+          24px 24px,
+          32px 32px,
+          100% 100%;
+        border: 2.5px solid var(--phone-trim);
+        outline: 2.5px solid #0f172a;
+        border-radius: 38px 38px 46px 46px;
+        padding: 14px 16px 18px;
+        box-shadow:
+          0 16px 32px rgba(7, 15, 42, 0.58),
+          inset 0 3px 8px rgba(255, 255, 255, 0.9),
+          inset 0 -6px 12px rgba(15, 23, 42, 0.45);
+        position: relative;
+        margin-bottom: 14px;
+      }
+
+      .cmd28-antenna {
+        position: absolute;
+        top: -20px;
+        right: 32px;
+        width: 17px;
+        height: 22px;
+        background: linear-gradient(90deg, #475569, #f8fafc, #334155);
+        border: 2px solid #0f172a;
+        border-bottom: none;
+        border-radius: 7px 7px 0 0;
+      }
+
+      .cmd28-top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8px 8px;
+        color: var(--phone-text);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      }
+
+      .speaker-dots {
+        display: flex;
+        gap: 4px;
+      }
+
+      .speaker-dots span {
+        width: 11px;
+        height: 4px;
+        border-radius: 2px;
+        background: #0f172a;
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+      }
+
+      /* Bisel metálico de pantalla */
+      .lcd-frame {
+        background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
+        border-radius: 18px;
+        padding: 9px;
+        border: 2px solid #cbd5e1;
+        box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.8);
+      }
+
+      /* Pantalla LCD Verde Oliva (#9ab08a) */
+      .lcd-display {
+        background-color: var(--lcd-bg);
+        background-image:
+          linear-gradient(var(--lcd-grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--lcd-grid) 1px, transparent 1px);
+        background-size: 4px 4px;
+        color: var(--lcd-ink);
+        border: 2.5px solid #2b3c20;
+        border-radius: 9px;
+        padding: 8px 10px;
+        box-shadow: inset 0 3px 10px rgba(20, 35, 10, 0.48);
+        font-family: 'VT323', monospace;
+      }
+
+      .lcd-top-icons {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.95rem;
+        border-bottom: 1.5px solid rgba(28, 43, 22, 0.35);
+        padding-bottom: 3px;
+        margin-bottom: 6px;
+      }
+
+      .lcd-center-flex {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .lcd-day-headline {
+        font-family: 'Silkscreen', monospace;
+        font-size: 1.12rem;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+
+      .lcd-phase-pill {
+        display: inline-block;
+        background: var(--lcd-ink);
+        color: var(--lcd-bg);
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.62rem;
+        padding: 2px 6px;
+        margin-top: 4px;
+      }
+
+      .lcd-tamagotchi {
+        width: 56px;
+        height: 56px;
+        flex-shrink: 0;
+        animation: tamaHop 1.3s steps(2, end) infinite;
+      }
+
+      @keyframes tamaHop {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-3px);
+        }
+      }
+
+      .lcd-countdown-banner {
+        margin-top: 7px;
+        border: 1.5px solid var(--lcd-ink);
+        background: rgba(28, 43, 22, 0.1);
+        padding: 4px 6px;
+        text-align: center;
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.66rem;
+        font-weight: 700;
+      }
+
+      .lcd-footer-note {
+        margin-top: 5px;
+        padding-top: 4px;
+        border-top: 1px dashed rgba(28, 43, 22, 0.4);
+        font-size: 0.98rem;
+        line-height: 1.08;
+      }
+
+      /* Teclado Numérico Metálico Funcional */
+      .keypad-caption {
+        text-align: center;
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.56rem;
+        color: var(--phone-text);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+        margin: 10px 0 6px;
+        letter-spacing: 0.05em;
+      }
+
+      .numeric-keypad {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+      }
+
+      .num-key {
+        background: linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #e2e8f0 48%,
+          #94a3b8 100%
+        );
+        border: 1.5px solid #0f172a;
+        border-radius: 999px;
+        padding: 6px 4px;
+        cursor: pointer;
+        box-shadow:
+          0 3px 0 #1e293b,
+          inset 0 1px 2px #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        line-height: 1.05;
+        transition: all 0.1s;
+      }
+
+      .num-key:hover {
+        filter: brightness(1.05);
+      }
+
+      .num-key:active,
+      .num-key.active {
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 #0f172a;
+        background: linear-gradient(
+          180deg,
+          var(--accent-secondary) 0%,
+          var(--accent-primary) 100%
+        );
+        color: #ffffff;
+      }
+
+      .num-key .k-digit {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.88rem;
+      }
+
+      .num-key .k-sub {
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.5rem;
+        opacity: 0.85;
+      }
+
+      /* =====================================================================
+       6. VENTANAS CLÁSICAS WINDOWS 98 / CD PLAYER / AIM AWAY MESSAGE
+       ===================================================================== */
+      .win98-window {
+        background: #c0c0c0;
+        border-top: 2px solid #ffffff;
+        border-left: 2px solid #ffffff;
+        border-right: 2px solid #404040;
+        border-bottom: 2px solid #404040;
+        box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
+        margin-bottom: 14px;
+      }
+
+      .win98-title {
+        background: linear-gradient(
+          90deg,
+          var(--win-bar-start) 0%,
+          var(--win-bar-end) 100%
+        );
+        color: #ffffff;
+        padding: 4px 7px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.64rem;
+        font-weight: 700;
+      }
+
+      .win98-btns {
+        display: flex;
+        gap: 2px;
+      }
+
+      .win98-sysbtn {
+        width: 15px;
+        height: 14px;
+        background: #c0c0c0;
+        border-top: 1.5px solid #ffffff;
+        border-left: 1.5px solid #ffffff;
+        border-right: 1.5px solid #404040;
+        border-bottom: 1.5px solid #404040;
+        color: #000000;
+        font-family: 'Silkscreen', monospace;
+        font-size: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .win98-inner {
+        padding: 9px;
+      }
+
+      .win98-sunken {
+        background: #ffffff;
+        border-top: 2px solid #808080;
+        border-left: 2px solid #808080;
+        border-right: 2px solid #ffffff;
+        border-bottom: 2px solid #ffffff;
+        padding: 6px 8px;
+      }
+
+      .win98-push {
+        background: #c0c0c0;
+        border-top: 2px solid #ffffff;
+        border-left: 2px solid #ffffff;
+        border-right: 2px solid #404040;
+        border-bottom: 2px solid #404040;
+        padding: 4px 9px;
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.6rem;
+        color: #000000;
+        cursor: pointer;
+      }
+
+      .win98-push:active {
+        border-top: 2px solid #404040;
+        border-left: 2px solid #404040;
+        border-right: 2px solid #ffffff;
+        border-bottom: 2px solid #ffffff;
+      }
+
+      /* Disco CD Giratorio Translúcido con reflejo arcoíris */
+      .cd-player-layout {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .rainbow-cd {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        border: 1.5px solid #475569;
+        background: conic-gradient(
+          from 0deg,
+          rgba(255, 255, 255, 0.9),
+          rgba(56, 189, 248, 0.85),
+          rgba(244, 114, 182, 0.85),
+          rgba(184, 255, 0, 0.85),
+          rgba(255, 255, 255, 0.95),
+          rgba(129, 140, 248, 0.85),
+          rgba(214, 28, 78, 0.85),
+          rgba(255, 255, 255, 0.9)
+        );
+        box-shadow:
+          0 2px 6px rgba(0, 0, 0, 0.3),
+          inset 0 0 6px #ffffff;
+        position: relative;
+        animation: rotateDisc 6s linear infinite;
+        animation-play-state: paused;
+      }
+
+      .rainbow-cd.spinning {
+        animation-play-state: running;
+      }
+
+      .rainbow-cd::before {
+        content: '';
+        position: absolute;
+        inset: 16px;
+        border-radius: 50%;
+        background: #e2e8f0;
+        border: 1.5px solid #64748b;
+      }
+
+      .rainbow-cd::after {
+        content: '';
+        position: absolute;
+        inset: 21px;
+        border-radius: 50%;
+        background: #c0c0c0;
+        border: 1px solid #334155;
+      }
+
+      @keyframes rotateDisc {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .cd-lcd-readout {
+        background: #0f172a;
+        color: var(--accent-pop);
+        font-family: 'VT323', monospace;
+        font-size: 1.02rem;
+        padding: 4px 7px;
+        border: 1.5px solid #475569;
+        margin-bottom: 6px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* =====================================================================
+       7. PANEL EDITORIAL DERECHO ("PAPEL CREMA #f7f4eb CON BORDES PUNTEADOS")
+       ===================================================================== */
+      .editorial-workspace {
+        background: var(--spec-paper);
+        border: 2.5px solid #0f172a;
+        border-radius: 18px;
+        box-shadow: 0 14px 32px rgba(7, 15, 42, 0.48);
+        overflow: hidden;
+      }
+
+      .tab-nav-ribbon {
+        background: linear-gradient(
+          90deg,
+          #0f172a 0%,
+          var(--accent-primary) 65%,
+          var(--accent-secondary) 100%
+        );
+        padding: 8px 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        border-bottom: 2px solid #0f172a;
+      }
+
+      .ribbon-tab {
+        background: rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+        border: 1.5px solid rgba(255, 255, 255, 0.45);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.65rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.12s;
+      }
+
+      .ribbon-tab:hover {
+        background: rgba(255, 255, 255, 0.28);
+      }
+
+      .ribbon-tab.active {
+        background: var(--spec-paper);
+        color: #0f172a;
+        border-color: #0f172a;
+        box-shadow: 0 2px 0 #0f172a;
+      }
+
+      .workspace-body {
+        padding: 16px;
+      }
+
+      .tab-pane {
+        display: none;
+      }
+
+      .tab-pane.active {
+        display: block;
+      }
+
+      /* Tarjetas editoriales con borde punteado */
+      .dotted-card {
+        background: #ffffff;
+        border: 1.5px dashed #475569;
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 14px;
+        box-shadow: 3px 3px 0 rgba(15, 23, 42, 0.08);
+      }
+
+      .dotted-card-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        border-bottom: 1.5px dashed #cbd5e1;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+
+      .card-h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .y2k-tag {
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.58rem;
+        background: #f1f5f9;
+        border: 1px solid #64748b;
+        color: #1e293b;
+        padding: 2px 7px;
+        border-radius: 4px;
+      }
+
+      .y2k-tag.lime {
+        background: var(--accent-pop);
+        border-color: #0f172a;
+        color: #0f172a;
+        font-weight: 700;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      @media (max-width: 640px) {
+        .grid-2,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      label.lbl {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 4px;
+      }
+
+      input[type='date'],
+      input[type='number'],
+      input[type='text'],
+      input[type='email'],
+      input[type='password'],
+      input[type='url'],
+      select,
+      textarea {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1.5px solid #475569;
+        border-radius: 8px;
+        background: #f8fafc;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.88rem;
+        color: #0f172a;
+        outline: none;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--accent-primary);
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(214, 28, 78, 0.16);
+      }
+
+      /* Intensidad 0-5 */
+      .intensity-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+      }
+
+      @media (max-width: 560px) {
+        .intensity-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .int-btn {
+        border: 1.5px solid #475569;
+        background: #f8fafc;
+        border-radius: 9px;
+        padding: 8px 10px;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.12s;
+      }
+
+      .int-btn.selected {
+        background: linear-gradient(
+          135deg,
+          var(--accent-primary) 0%,
+          var(--accent-secondary) 100%
+        );
+        color: #ffffff;
+        border-color: #0f172a;
+        box-shadow: 0 2px 0 #0f172a;
+      }
+
+      /* Medidores LCD 1-5 */
+      .meter-box {
+        background: #f1f5f9;
+        border: 1.5px solid #94a3b8;
+        border-radius: 10px;
+        padding: 9px 10px;
+      }
+
+      .meter-segs {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5px;
+        margin-top: 6px;
+      }
+
+      .m-seg {
+        height: 28px;
+        border: 1.5px solid #334155;
+        border-radius: 5px;
+        background: #e2e8f0;
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #334155;
+        cursor: pointer;
+      }
+
+      .m-seg.filled {
+        background: var(--lcd-bg);
+        color: var(--lcd-ink);
+        border-color: var(--lcd-ink);
+      }
+
+      /* Chips de síntomas */
+      .sym-cat-title {
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.66rem;
+        color: var(--accent-primary);
+        margin: 12px 0 6px;
+      }
+
+      .chips-flex {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .sym-pill {
+        border: 1.5px solid #475569;
+        background: #ffffff;
+        color: #1e293b;
+        border-radius: 999px;
+        padding: 5px 11px;
+        font-size: 0.79rem;
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.1s;
+      }
+
+      .sym-pill:hover {
+        border-color: var(--accent-primary);
+        background: #fff1f2;
+      }
+
+      .sym-pill.active {
+        background: var(--accent-primary);
+        color: #ffffff;
+        border-color: #0f172a;
+        box-shadow: 0 2px 0 #0f172a;
+      }
+
+      /* Botones Glossy */
+      .btn-glossy {
+        background: linear-gradient(
+          180deg,
+          var(--accent-secondary) 0%,
+          var(--accent-primary) 55%,
+          #880e2f 100%
+        );
+        color: #ffffff;
+        border: 2px solid #0f172a;
+        border-radius: 999px;
+        padding: 10px 18px;
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow:
+          0 4px 0 #0f172a,
+          inset 0 2px 3px rgba(255, 255, 255, 0.75);
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .btn-glossy:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 #0f172a;
+      }
+
+      .btn-glossy.alt {
+        background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+        color: #0f172a;
+      }
+
+      /* Guía de Fases */
+      .phase-card {
+        background: #ffffff;
+        border: 1.5px dashed #475569;
+        border-radius: 14px;
+        padding: 14px;
+        margin-bottom: 14px;
+      }
+
+      .phase-card.active-stage {
+        border: 2.5px solid var(--accent-primary);
+        box-shadow: 0 0 0 3px rgba(214, 28, 78, 0.18);
+      }
+
+      .phase-num-circle {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--bg-top),
+          var(--accent-primary)
+        );
+        color: #ffffff;
+        border: 2px solid #0f172a;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.75rem;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .phase-grid-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-top: 10px;
+        font-size: 0.83rem;
+        line-height: 1.45;
+      }
+
+      @media (max-width: 680px) {
+        .phase-grid-info {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .info-subbox {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 9px 11px;
+      }
+
+      .info-subbox h4 {
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.62rem;
+        color: var(--accent-primary);
+        margin-bottom: 4px;
+      }
+
+      /* Gráfico de barras 28 días */
+      .histogram-28 {
+        display: grid;
+        grid-template-columns: repeat(28, 1fr);
+        gap: 3px;
+        align-items: end;
+        height: 118px;
+        padding: 10px 6px 4px;
+        background: #0f172a;
+        border-radius: 10px;
+        border: 2px solid #334155;
+        margin-top: 8px;
+      }
+
+      .h-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100%;
+        justify-content: flex-end;
+      }
+
+      .h-bar {
+        width: 100%;
+        background: linear-gradient(
+          180deg,
+          var(--accent-pop) 0%,
+          var(--accent-secondary) 100%
+        );
+        border-radius: 2px 2px 0 0;
+        min-height: 3px;
+      }
+
+      .h-lbl {
+        font-family: 'VT323', monospace;
+        font-size: 0.7rem;
+        color: #94a3b8;
+        margin-top: 2px;
+      }
+
+      @media (max-width: 600px) {
+        .h-lbl {
+          font-size: 0.56rem;
+        }
+      }
+
+      /* Calendario */
+      .cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 5px;
+      }
+
+      .cal-dow {
+        text-align: center;
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.62rem;
+        color: #475569;
+        padding: 4px 0;
+      }
+
+      .cal-day {
+        min-height: 60px;
+        border: 1.5px solid #94a3b8;
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 5px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .cal-day:hover {
+        border-color: var(--accent-primary);
+      }
+      .cal-day.empty {
+        border-color: transparent;
+        background: transparent;
+        cursor: default;
+      }
+      .cal-day.today {
+        border: 2px solid #0f172a;
+        box-shadow: 0 0 0 2px var(--accent-pop);
+      }
+      .cal-day.st-menstrual {
+        background: #ffe4e6;
+      }
+      .cal-day.st-folicular {
+        background: #e0f2fe;
+      }
+      .cal-day.st-ovulatoria {
+        background: #fef9c3;
+      }
+      .cal-day.st-lutea {
+        background: #f3e8ff;
+      }
+
+      /* Toast y Modal Win98 */
+      .toast-win98 {
+        position: fixed;
+        bottom: 18px;
+        right: 18px;
+        z-index: 999;
+        background: #c0c0c0;
+        border-top: 2px solid #ffffff;
+        border-left: 2px solid #ffffff;
+        border-right: 2px solid #000000;
+        border-bottom: 2px solid #000000;
+        box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+        min-width: 260px;
+        max-width: 340px;
+        display: none;
+      }
+
+      .toast-win98.show {
+        display: block;
+      }
+
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 20, 48, 0.68);
+        z-index: 1000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .modal-overlay.open {
+        display: flex;
+      }
+
+      .site-footer {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        margin-top: 20px;
+        font-family: 'Silkscreen', monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.06em;
+        color: rgba(255, 255, 255, 0.72);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Ondas de cromo líquido SVG + Destellos de 4 puntas -->
+    <div class="liquid-chrome-bg" aria-hidden="true">
+      <svg
+        viewBox="0 0 1440 320"
+        preserveAspectRatio="none"
+        style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 220px;
+          opacity: 0.22;
+        "
+      >
+        <path
+          fill="#ffffff"
+          d="M0,96L60,112C120,128,240,160,360,154.7C480,149,600,107,720,90.7C840,75,960,85,1080,106.7C1200,128,1320,160,1380,176L1440,192L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z"
+        ></path>
+      </svg>
+      <span class="chrome-star" style="top: 6%; left: 3%; font-size: 24px"
+        >✦</span
+      >
+      <span
+        class="chrome-star"
+        style="top: 15%; right: 5%; font-size: 30px; animation-delay: 0.7s"
+        >✦</span
+      >
+      <span
+        class="chrome-star"
+        style="top: 52%; left: 2%; font-size: 18px; animation-delay: 1.4s"
+        >✦</span
+      >
+      <span
+        class="chrome-star"
+        style="bottom: 12%; right: 4%; font-size: 26px; animation-delay: 2.1s"
+        >✦</span
+      >
+    </div>
+
+    <div class="app-shell">
+      <!-- ===================================================================
+         ENCABEZADO EDITORIAL REVISTA TECH JAPONESA / TEEN 2000
+         =================================================================== -->
+      <header class="magazine-header">
+        <div class="mag-top-strip">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <span class="mag-new-badge">NEW 2000.05</span>
+            <span>CYBER-CYCLE COMMUNICATIONS // EDITION 28</span>
+          </div>
+          <div id="sync-header-pill" class="y2k-tag">LOCAL STORAGE MODE</div>
+        </div>
+
+        <div class="mag-main-row">
+          <div class="logo-3d-wrap">
+            <div>
+              <h1 class="chrome-3d-logo">REDGLOSS</h1>
+              <div class="mag-tagline">
+                The Mobile to Connect with your Cycle
+              </div>
+              <div class="mag-sub-code">
+                Mobile Cycle Communications System // Ver. 2.000
+              </div>
+            </div>
+          </div>
+
+          <div class="faceplate-selector-box">
+            <div class="faceplate-title">
+              <span>COLOR VARIATION / FACEPLATE</span>
+              <span>4 STYLES</span>
+            </div>
+            <div class="faceplate-grid">
+              <button
+                type="button"
+                class="fp-btn active"
+                data-fp="cherry"
+                onclick="setFaceplate('cherry')"
+              >
+                <span class="fp-swatch" style="background: #d61c4e"></span>
+                Cherry Gloss
+              </button>
+              <button
+                type="button"
+                class="fp-btn"
+                data-fp="titanium"
+                onclick="setFaceplate('titanium')"
+              >
+                <span class="fp-swatch" style="background: #94a3b8"></span>
+                Cyber Titanium
+              </button>
+              <button
+                type="button"
+                class="fp-btn"
+                data-fp="jelly"
+                onclick="setFaceplate('jelly')"
+              >
+                <span class="fp-swatch" style="background: #ff2a85"></span>
+                Berry Jelly
+              </button>
+              <button
+                type="button"
+                class="fp-btn"
+                data-fp="nokia"
+                onclick="setFaceplate('nokia')"
+              >
+                <span class="fp-swatch" style="background: #facc15"></span>
+                Nokia Pop
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===================================================================
+         CUERPO DE 2 COLUMNAS
+         =================================================================== -->
+      <div class="main-layout">
+        <!-- IZQUIERDA: CELULAR REDGLOSS CMD-28 + CD PLAYER + AIM AWAY MESSAGE -->
+        <aside>
+          <!-- Gadget Interactivo REDGLOSS CMD-28 -->
+          <div class="cmd28-phone">
+            <div class="cmd28-antenna"></div>
+            <div class="cmd28-top-bar">
+              <span
+                class="font-tech"
+                style="
+                  font-weight: 700;
+                  font-size: 0.75rem;
+                  letter-spacing: 0.12em;
+                "
+                >REDGLOSS</span
+              >
+              <div class="speaker-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="font-pixel" style="font-size: 0.6rem">CMD-28</span>
+            </div>
+
+            <div class="lcd-frame">
+              <div class="lcd-display">
+                <div class="lcd-top-icons">
+                  <span>📶 5G-Y2K</span>
+                  <span id="lcd-time">22:00</span>
+                  <span>🔋 100%</span>
+                </div>
+
+                <div class="lcd-center-flex">
+                  <div>
+                    <div class="lcd-day-headline" id="lcd-day-text">
+                      DÍA 20 / 28
+                    </div>
+                    <div class="lcd-phase-pill" id="lcd-phase-pill">
+                      FASE LÚTEA
+                    </div>
+                  </div>
+                  <div id="lcd-tama-box" class="lcd-tamagotchi"></div>
+                </div>
+
+                <div class="lcd-countdown-banner" id="lcd-countdown-banner">
+                  9 DÍAS PARA PRÓXIMO PERIODO
+                </div>
+
+                <div class="lcd-footer-note" id="lcd-status-ticker">
+                  > OTOÑO LUNAR: BAJA AUTOEXIGENCIA &amp; DESCANSO.
+                </div>
+              </div>
+            </div>
+
+            <div class="keypad-caption">
+              KEYPAD // PRESS TO NAVIGATE OR ROTATE
+            </div>
+            <div class="numeric-keypad">
+              <button
+                type="button"
+                class="num-key active"
+                data-tab-key="registro"
+                onclick="switchTab('registro')"
+              >
+                <span class="k-digit">1</span>
+                <span class="k-sub">DIARIO</span>
+              </button>
+              <button
+                type="button"
+                class="num-key"
+                data-tab-key="fases"
+                onclick="switchTab('fases')"
+              >
+                <span class="k-digit">2</span>
+                <span class="k-sub">FASES</span>
+              </button>
+              <button
+                type="button"
+                class="num-key"
+                data-tab-key="patrones"
+                onclick="switchTab('patrones')"
+              >
+                <span class="k-digit">3</span>
+                <span class="k-sub">PATRONES</span>
+              </button>
+              <button
+                type="button"
+                class="num-key"
+                data-tab-key="calendario"
+                onclick="switchTab('calendario')"
+              >
+                <span class="k-digit">4</span>
+                <span class="k-sub">CAL/DB</span>
+              </button>
+              <button
+                type="button"
+                class="num-key"
+                onclick="loadDemoDataConfirm()"
+              >
+                <span class="k-digit">5</span>
+                <span class="k-sub">DEMO</span>
+              </button>
+              <button type="button" class="num-key" onclick="cycleFaceplate()">
+                <span class="k-digit">#</span>
+                <span class="k-sub">CARCASA</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mini Ventana Windows 98: CD Player -->
+          <div class="win98-window">
+            <div class="win98-title">
+              <span>💿 CD Player — Phase Soundtrack</span>
+              <div class="win98-btns">
+                <span class="win98-sysbtn">_</span>
+                <span class="win98-sysbtn">□</span>
+                <span class="win98-sysbtn">×</span>
+              </div>
+            </div>
+            <div class="win98-inner">
+              <div class="cd-player-layout">
+                <div id="cd-disc-visual" class="rainbow-cd"></div>
+                <div style="flex: 1; min-width: 0">
+                  <div class="cd-lcd-readout" id="cd-track-display">
+                    [04] Velvet Luteal Mood.mp3
+                  </div>
+                  <div style="display: flex; gap: 5px">
+                    <button type="button" class="win98-push" onclick="cdPlay()">
+                      ▶ Play
+                    </button>
+                    <button
+                      type="button"
+                      class="win98-push"
+                      onclick="cdPause()"
+                    >
+                      ❚❚ Pause
+                    </button>
+                    <button type="button" class="win98-push" onclick="cdNext()">
+                      ⏭ Next
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mini Ventana Windows 98: AIM - Away Message -->
+          <div class="win98-window">
+            <div class="win98-title">
+              <span>💬 AIM - Away Message</span>
+              <div class="win98-btns">
+                <span class="win98-sysbtn">_</span>
+                <span class="win98-sysbtn">□</span>
+                <span class="win98-sysbtn">×</span>
+              </div>
+            </div>
+            <div class="win98-inner">
+              <textarea
+                id="aim-away-text"
+                rows="2"
+                class="win98-sunken"
+                style="
+                  font-family: 'VT323', monospace;
+                  font-size: 1.1rem;
+                  resize: none;
+                  border-radius: 0;
+                "
+              ></textarea>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-top: 6px;
+                "
+              >
+                <button
+                  type="button"
+                  class="win98-push"
+                  onclick="saveAimMessage()"
+                >
+                  💾 Guardar Estado
+                </button>
+                <button
+                  type="button"
+                  class="win98-push"
+                  onclick="resetAimMessage()"
+                >
+                  Auto Fase
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- DERECHA: WORKSPACE EDITORIAL DE 4 PESTAÑAS -->
+        <main class="editorial-workspace">
+          <nav class="tab-nav-ribbon">
+            <button
+              type="button"
+              class="ribbon-tab active"
+              data-ribbon="registro"
+              onclick="switchTab('registro')"
+            >
+              1. Registro Diario
+            </button>
+            <button
+              type="button"
+              class="ribbon-tab"
+              data-ribbon="fases"
+              onclick="switchTab('fases')"
+            >
+              2. Guía de Fases
+            </button>
+            <button
+              type="button"
+              class="ribbon-tab"
+              data-ribbon="patrones"
+              onclick="switchTab('patrones')"
+            >
+              3. Pattern Lab
+            </button>
+            <button
+              type="button"
+              class="ribbon-tab"
+              data-ribbon="calendario"
+              onclick="switchTab('calendario')"
+            >
+              4. Calendario &amp; DB
+            </button>
+          </nav>
+
+          <div class="workspace-body">
+            <!-- =============================================================
+               PESTAÑA 1: REGISTRO DIARIO
+               ============================================================= -->
+            <section id="pane-registro" class="tab-pane active">
+              <div class="dotted-card">
+                <div class="dotted-card-head">
+                  <h2 class="card-h2">📝 Registro Diario del Ciclo</h2>
+                  <span class="y2k-tag lime" id="daily-cycle-badge"
+                    >DÍA 20 · FASE LÚTEA</span
+                  >
+                </div>
+
+                <div class="grid-2" style="margin-bottom: 14px">
+                  <div>
+                    <label class="lbl" for="reg-date"
+                      >Fecha del registro:</label
+                    >
+                    <input
+                      type="date"
+                      id="reg-date"
+                      onchange="loadDateIntoForm(this.value)"
+                    />
+                  </div>
+                  <div style="display: flex; align-items: flex-end">
+                    <button
+                      type="button"
+                      class="btn-glossy"
+                      style="width: 100%; justify-content: center"
+                      onclick="markPeriodStartedToday()"
+                    >
+                      🍒 ¡Hoy empezó mi periodo!
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Intensidad 0-5 (sin usar la palabra prohibida) -->
+                <div style="margin-bottom: 14px">
+                  <label class="lbl"
+                    >Intensidad de menstruación del día (0 a 5):</label
+                  >
+                  <div class="intensity-grid" id="intensity-grid-box"></div>
+                </div>
+
+                <!-- 4 Medidores LCD 1-5 -->
+                <div style="margin-bottom: 14px">
+                  <label class="lbl"
+                    >Medidores LCD diarios (escala 1 a 5):</label
+                  >
+                  <div class="grid-2" id="meters-grid-box"></div>
+                </div>
+
+                <!-- Catálogo de >32 síntomas en 4 categorías -->
+                <div style="margin-bottom: 14px">
+                  <label class="lbl"
+                    >Síntomas y sensaciones (haz clic para seleccionar):</label
+                  >
+                  <div id="symptoms-4cat-box"></div>
+                </div>
+
+                <!-- Notas personales -->
+                <div style="margin-bottom: 14px">
+                  <label class="lbl" for="reg-notes"
+                    >Notas personales del día:</label
+                  >
+                  <textarea
+                    id="reg-notes"
+                    rows="3"
+                    placeholder="Escribe cómo te sientes hoy, qué necesitas o cualquier detalle importante..."
+                  ></textarea>
+                </div>
+
+                <div
+                  style="
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 10px;
+                    align-items: center;
+                  "
+                >
+                  <button
+                    type="button"
+                    class="btn-glossy"
+                    onclick="saveDailyEntry()"
+                  >
+                    💾 Guardar Registro
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-glossy alt"
+                    onclick="resetCurrentForm()"
+                  >
+                    Limpiar Formulario
+                  </button>
+                </div>
+              </div>
+
+              <!-- Historial reciente -->
+              <div class="dotted-card">
+                <div class="dotted-card-head">
+                  <h2 class="card-h2">🗂️ Últimos Registros Guardados</h2>
+                  <span class="y2k-tag" id="entries-count-tag">0 ENTRADAS</span>
+                </div>
+                <div id="recent-logs-box"></div>
+              </div>
+            </section>
+
+            <!-- =============================================================
+               PESTAÑA 2: GUÍA DE FASES (360° PHASE VIEW)
+               ============================================================= -->
+            <section id="pane-fases" class="tab-pane">
+              <div class="dotted-card">
+                <div class="dotted-card-head">
+                  <h2 class="card-h2">
+                    📡 360° PHASE VIEW // TECHNICAL SPECIFICATIONS
+                  </h2>
+                  <span class="y2k-tag lime">4 ETAPAS HORMONALES</span>
+                </div>
+                <p style="font-size: 0.85rem; color: #334155; line-height: 1.5">
+                  Manual técnico paso a paso de tu ciclo menstrual. Revisa qué
+                  hormonas lideran cada etapa, cómo impactan en tu cuerpo y
+                  estado emocional, y qué cuidados te acompañan mejor en cada
+                  fase.
+                </p>
+              </div>
+              <div id="phases-spec-list"></div>
+            </section>
+
+            <!-- =============================================================
+               PESTAÑA 3: PATRONES & FILTROS (PATTERN LAB)
+               ============================================================= -->
+            <section id="pane-patrones" class="tab-pane">
+              <div class="dotted-card">
+                <div class="dotted-card-head">
+                  <h2 class="card-h2">
+                    🔍 Pattern Lab // Analizador Multi-Síntoma
+                  </h2>
+                  <span class="y2k-tag">STATISTICAL ENGINE</span>
+                </div>
+
+                <div class="grid-2" style="margin-bottom: 12px">
+                  <div>
+                    <label class="lbl" for="filter-mode"
+                      >Modo de coincidencia:</label
+                    >
+                    <select id="filter-mode" onchange="renderPatternLab()">
+                      <option value="any">
+                        Cualquiera de los seleccionados (OR)
+                      </option>
+                      <option value="all">
+                        Todos juntos en el mismo día (AND)
+                      </option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="lbl" for="filter-range"
+                      >Rango de meses:</label
+                    >
+                    <select id="filter-range" onchange="renderPatternLab()">
+                      <option value="3">Últimos 3 meses</option>
+                      <option value="6">Últimos 6 meses</option>
+                      <option value="all" selected>Todo el historial</option>
+                    </select>
+                  </div>
+                </div>
+
+                <label class="lbl"
+                  >Selecciona uno o varios síntomas para cruzar patrones:</label
+                >
+                <div
+                  class="chips-flex"
+                  id="pattern-chips-box"
+                  style="margin-bottom: 10px"
+                ></div>
+                <button
+                  type="button"
+                  class="win98-push"
+                  onclick="clearPatternChips()"
+                >
+                  Limpiar selección
+                </button>
+              </div>
+
+              <div id="pattern-output-box"></div>
+            </section>
+
+            <!-- =============================================================
+               PESTAÑA 4: CALENDARIO & BASE DE DATOS (SCHEDULE & SYNC)
+               ============================================================= -->
+            <section id="pane-calendario" class="tab-pane">
+              <!-- Calendario Mensual -->
+              <div class="dotted-card">
+                <div class="dotted-card-head">
+                  <button
+                    type="button"
+                    class="win98-push"
+                    onclick="stepCalendarMonth(-1)"
+                  >
+                    ◀ ANT.
+                  </button>
+                  <div style="text-align: center">
+                    <div
+                      class="font-tech"
+                      style="font-weight: 700; font-size: 1.08rem"
+                      id="cal-title-label"
+                    >
+                      NOVIEMBRE 2026
+                    </div>
+                    <div
+                      class="font-pixel"
+                      style="font-size: 0.56rem; color: #64748b"
+                    >
+                      CLIC EN UN DÍA PARA VER O EDITAR
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    class="win98-push"
+                    onclick="stepCalendarMonth(1)"
+                  >
+                    SIG. ▶
+                  </button>
+                </div>
+
+                <div
+                  style="
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 7px;
+                    margin-bottom: 10px;
+                    font-size: 0.74rem;
+                    font-weight: 600;
+                  "
+                >
+                  <span
+                    style="
+                      background: #ffe4e6;
+                      border: 1px solid #fda4af;
+                      padding: 2px 7px;
+                      border-radius: 6px;
+                    "
+                    >🍒 Menstrual</span
+                  >
+                  <span
+                    style="
+                      background: #e0f2fe;
+                      border: 1px solid #7dd3fc;
+                      padding: 2px 7px;
+                      border-radius: 6px;
+                    "
+                    >💿 Folicular</span
+                  >
+                  <span
+                    style="
+                      background: #fef9c3;
+                      border: 1px solid #fde047;
+                      padding: 2px 7px;
+                      border-radius: 6px;
+                    "
+                    >✨ Ovulatoria / Fértil</span
+                  >
+                  <span
+                    style="
+                      background: #f3e8ff;
+                      border: 1px solid #d8b4fe;
+                      padding: 2px 7px;
+                      border-radius: 6px;
+                    "
+                    >🌙 Lútea</span
+                  >
+                </div>
+
+                <div class="cal-grid" id="cal-days-grid"></div>
+              </div>
+
+              <!-- Configuración del Ciclo -->
+              <div class="dotted-card">
+                <div class="dotted-card-head">
+                  <h2 class="card-h2">⚙️ Parámetros del Ciclo</h2>
+                  <span class="y2k-tag">CYCLE CALIBRATION</span>
+                </div>
+                <div class="grid-3">
+                  <div>
+                    <label class="lbl" for="set-last-start"
+                      >Último inicio de periodo:</label
+                    >
+                    <input
+                      type="date"
+                      id="set-last-start"
+                      onchange="saveCycleConfig()"
+                    />
+                  </div>
+                  <div>
+                    <label class="lbl" for="set-cycle-len"
+                      >Duración promedio del ciclo:</label
+                    >
+                    <input
+                      type="number"
+                      id="set-cycle-len"
+                      min="20"
+                      max="45"
+                      value="28"
+                      onchange="saveCycleConfig()"
+                    />
+                  </div>
+                  <div>
+                    <label class="lbl" for="set-period-len"
+                      >Duración del periodo (días):</label
+                    >
+                    <input
+                      type="number"
+                      id="set-period-len"
+                      min="2"
+                      max="10"
+                      value="5"
+                      onchange="saveCycleConfig()"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel de Sincronización con Base de Datos PocketBase (SQLite REST API) -->
+              <div class="dotted-card">
+                <div class="dotted-card-head">
+                  <h2 class="card-h2">
+                    🗄️ Base de Datos PocketBase (SQLite Self-Hosted)
+                  </h2>
+                  <span class="y2k-tag" id="pb-status-badge">MODO LOCAL</span>
+                </div>
+                <p
+                  style="
+                    font-size: 0.82rem;
+                    color: #334155;
+                    margin-bottom: 10px;
+                    line-height: 1.45;
+                  "
+                >
+                  Conecta tu instancia de <strong>PocketBase</strong> (colección
+                  <code>cycle_data</code> con campos <code>owner</code> y
+                  <code>payload</code>) para sincronizar automáticamente tus
+                  registros entre PC y celular mediante API REST pura.
+                </p>
+
+                <div class="grid-3" style="margin-bottom: 10px">
+                  <div>
+                    <label class="lbl" for="pb-url">URL del servidor:</label>
+                    <input
+                      type="url"
+                      id="pb-url"
+                      placeholder="http://localhost:8090"
+                    />
+                  </div>
+                  <div>
+                    <label class="lbl" for="pb-email">Email de usuario:</label>
+                    <input
+                      type="email"
+                      id="pb-email"
+                      placeholder="tu@email.com"
+                    />
+                  </div>
+                  <div>
+                    <label class="lbl" for="pb-pass">Contraseña:</label>
+                    <input
+                      type="password"
+                      id="pb-pass"
+                      placeholder="••••••••"
+                    />
+                  </div>
+                </div>
+
+                <div
+                  style="
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 8px;
+                    align-items: center;
+                  "
+                >
+                  <button
+                    type="button"
+                    class="btn-glossy"
+                    onclick="connectAndSyncPocketBase()"
+                  >
+                    🔌 Conectar / Sincronizar Ahora
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-glossy alt"
+                    id="pb-logout-btn"
+                    style="display: none"
+                    onclick="disconnectPocketBase()"
+                  >
+                    Desconectar
+                  </button>
+                  <span
+                    id="pb-last-sync-label"
+                    style="font-size: 0.76rem; color: #475569"
+                  ></span>
+                </div>
+              </div>
+
+              <!-- Respaldo Manual JSON / CSV / Demo -->
+              <div class="dotted-card">
+                <div class="dotted-card-head">
+                  <h2 class="card-h2">💾 Respaldo Manual &amp; Datos Demo</h2>
+                  <span class="y2k-tag">PORTABLE BACKUP</span>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                  <button
+                    type="button"
+                    class="win98-push"
+                    onclick="downloadJSON()"
+                  >
+                    ⬇ Exportar JSON
+                  </button>
+                  <label class="win98-push" style="cursor: pointer">
+                    ⬆ Importar JSON
+                    <input
+                      type="file"
+                      accept=".json"
+                      style="display: none"
+                      onchange="uploadJSON(event)"
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    class="win98-push"
+                    onclick="downloadCSV()"
+                  >
+                    📊 Exportar CSV
+                  </button>
+                  <button
+                    type="button"
+                    class="win98-push"
+                    onclick="loadDemoDataConfirm()"
+                  >
+                    ✨ Cargar 3 meses de datos demo
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      RedGloss v2.000 // Self-Hosted Y2K Cycle Tracker
+    </footer>
+
+    <!-- Toast Win98 -->
+    <div id="win-toast" class="toast-win98">
+      <div class="win98-title">
+        <span>🍒 REDGLOSS.EXE</span>
+        <span
+          class="win98-sysbtn"
+          style="cursor: pointer"
+          onclick="closeToast()"
+          >×</span
+        >
+      </div>
+      <div
+        id="win-toast-body"
+        style="padding: 10px 12px; font-size: 0.83rem; font-weight: 600"
+      ></div>
+    </div>
+
+    <!-- Modal Confirmación Win98 -->
+    <div id="win-modal" class="modal-overlay">
+      <div class="win98-window" style="max-width: 390px; width: 100%">
+        <div class="win98-title">
+          <span>⚠️ REDGLOSS SYSTEM</span>
+          <span
+            class="win98-sysbtn"
+            style="cursor: pointer"
+            onclick="closeModal()"
+            >×</span
+          >
+        </div>
+        <div class="win98-inner">
+          <p
+            id="win-modal-msg"
+            style="font-size: 0.86rem; margin-bottom: 14px; line-height: 1.45"
+          ></p>
+          <div style="display: flex; justify-content: flex-end; gap: 8px">
+            <button type="button" class="win98-push" onclick="closeModal()">
+              Cancelar
+            </button>
+            <button
+              type="button"
+              class="win98-push"
+              id="win-modal-ok"
+              style="font-weight: 700"
+            >
+              Aceptar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* =====================================================================
+       1. CATÁLOGOS DE DATOS (INTENSIDAD, MEDIDORES, >32 SÍNTOMAS Y 4 FASES)
+       ===================================================================== */
+      const STORAGE_KEY = 'redgloss_v2_state';
+      const PB_AUTH_KEY = 'redgloss_pb_session';
+
+      const INTENSITY_OPTIONS = [
+        { val: 0, code: 'LVL 0', label: 'Sin sangrado' },
+        { val: 1, code: 'LVL 1', label: 'Manchado ligero' },
+        { val: 2, code: 'LVL 2', label: 'Leve' },
+        { val: 3, code: 'LVL 3', label: 'Moderado' },
+        { val: 4, code: 'LVL 4', label: 'Intenso' },
+        { val: 5, code: 'LVL 5', label: 'Muy intenso' },
+      ];
+
+      const METERS = [
+        { key: 'mood', label: 'Ánimo', minTxt: 'Bajón', maxTxt: 'Radiante' },
+        {
+          key: 'energy',
+          label: 'Energía',
+          minTxt: 'Agotada',
+          maxTxt: 'Full carga',
+        },
+        {
+          key: 'sleep',
+          label: 'Calidad de Sueño',
+          minTxt: 'Malo',
+          maxTxt: 'Reparador',
+        },
+        {
+          key: 'pain',
+          label: 'Dolor / Cólicos',
+          minTxt: 'Nada',
+          maxTxt: 'Intenso',
+        },
+      ];
+
+      const SYMPTOM_GROUPS = [
+        {
+          id: 'emocional',
+          title: '💭 EMOCIONAL & MENTE',
+          list: [
+            'Bajón anímico',
+            'Irritabilidad',
+            'Ansiedad',
+            'Sensibilidad emocional',
+            'Niebla mental',
+            'Ganas de llorar',
+            'Motivación alta',
+            'Sociable',
+            'Libido alta',
+            'Libido baja',
+          ],
+        },
+        {
+          id: 'fisico',
+          title: '⚡ FÍSICO & DOLOR',
+          list: [
+            'Cólicos abdominales',
+            'Dolor lumbar',
+            'Sensibilidad en pechos',
+            'Dolor de cabeza',
+            'Migraña',
+            'Hinchazón abdominal',
+            'Retención de líquidos',
+            'Dolor articular',
+          ],
+        },
+        {
+          id: 'energia',
+          title: '🔋 ENERGÍA & SUEÑO',
+          list: [
+            'Cansancio / Fatiga',
+            'Insomnio',
+            'Somnolencia',
+            'Energía explosiva',
+            'Mareos',
+            'Sofocos / Calor',
+          ],
+        },
+        {
+          id: 'piel',
+          title: '🍒 PIEL & DIGESTIÓN',
+          list: [
+            'Brotes de acné',
+            'Piel luminosa',
+            'Antojos dulces',
+            'Antojos salados',
+            'Aumento de apetito',
+            'Náuseas',
+            'Digestión lenta',
+            'Acidez estomacal',
+          ],
+        },
+      ];
+
+      const PHASE_GUIDES = [
+        {
+          id: 'menstrual',
+          num: '01',
+          name: 'Fase 1: Menstrual',
+          days: 'Días 1–5',
+          specCode: 'MODE // WINTER RESET',
+          track: '[01] Cherry Velvet Rest.mp3',
+          awayDefault:
+            'zzZ... recargando batería interna, modo cobija y té calentito 🍒🔋',
+          lcdNote: '> INVIERNO LUNAR: PRIORIZA CALOR LOCAL Y DESCANSO.',
+          hormones: [
+            'Estrógenos: Bajos',
+            'Progesterona: Mínima',
+            'FSH: En ascenso',
+          ],
+          bodyBrain:
+            'El endometrio se renueva mediante el sangrado menstrual. Las prostaglandinas generan contracciones uterinas y baja temporalmente el hierro y la energía física.',
+          freqSymptoms:
+            'Cólicos abdominales, Dolor lumbar, Cansancio / Fatiga, Sensibilidad emocional, Retención de líquidos.',
+          selfCare:
+            'Alimentación tibia rica en hierro + vitamina C, hidratación con infusiones (manzanilla, jengibre), estiramientos suaves y descanso sin culpa.',
+        },
+        {
+          id: 'folicular',
+          num: '02',
+          name: 'Fase 2: Folicular',
+          days: 'Días 6–13',
+          specCode: 'MODE // SPRING UPGRADE',
+          track: '[02] Cyber Pop Awakening.mp3',
+          awayDefault:
+            'online & recharging ✨ con mil ideas nuevas en la cabeza 💿💖',
+          lcdNote: '> PRIMAVERA HORMONAL: ESTRÓGENOS SUBIENDO, MENTE CLARA.',
+          hormones: [
+            'Estrógenos: Subiendo',
+            'Progesterona: Baja',
+            'FSH: Activa',
+          ],
+          bodyBrain:
+            'Los folículos ováricos maduran y los estrógenos elevan la serotonina y dopamina en el cerebro, mejorando el enfoque, el ánimo y la recuperación muscular.',
+          freqSymptoms:
+            'Motivación alta, Piel luminosa, Energía explosiva, Sociable.',
+          selfCare:
+            'Ideal para iniciar proyectos, entrenar con mayor intensidad, consumir vegetales frescos, proteínas ligeras y semillas.',
+        },
+        {
+          id: 'ovulatoria',
+          num: '03',
+          name: 'Fase 3: Ovulatoria',
+          days: 'Días 14–16',
+          specCode: 'MODE // MAX SIGNAL PEAK',
+          track: '[03] Starlight Gloss 2000.mp3',
+          awayDefault: 'signal 100% ✦ modo estrella activado 🌟💋',
+          lcdNote: '> PICO DE SEÑAL: MÁXIMA ENERGÍA Y EXPRESIVIDAD.',
+          hormones: [
+            'Estrógenos: Pico máximo',
+            'Hormona LH: Descarga',
+            'Testosterona: Repunte',
+          ],
+          bodyBrain:
+            'El ovario libera el óvulo maduro. Es la ventana fértil del ciclo; la comunicación verbal, la confianza y la vitalidad suelen alcanzar su punto más alto.',
+          freqSymptoms:
+            'Libido alta, Sociable, Piel luminosa, Motivación alta.',
+          selfCare:
+            'Aprovecha para encuentros sociales o charlas importantes. Incluye fibra y crucíferas (brócoli, rúcula) para ayudar al hígado a metabolizar el pico de estrógenos.',
+        },
+        {
+          id: 'lutea',
+          num: '04',
+          name: 'Fase 4: Lútea / Premenstrual',
+          days: 'Días 17–28',
+          specCode: 'MODE // AUTUMN SHIELD',
+          track: '[04] Velvet Luteal Mood.mp3',
+          awayDefault:
+            'brb... batería emocional al 25%, modo autocuidado activado 🍒🔋',
+          lcdNote: '> OTOÑO LUNAR: BAJA SEROTONINA, CERO AUTOEXIGENCIA.',
+          hormones: [
+            'Progesterona: Alta → Cae',
+            'Estrógenos: Moderados → Caen',
+            'LH/FSH: Bajas',
+          ],
+          bodyBrain:
+            'La progesterona sube la temperatura basal y ralentiza el tránsito intestinal. En los últimos 7–10 días antes del periodo, el descenso hormonal reduce la serotonina cerebral, pudiendo provocar bajón anímico e irritabilidad.',
+          freqSymptoms:
+            'Bajón anímico, Hinchazón abdominal, Sensibilidad en pechos, Antojos dulces, Irritabilidad, Ganas de llorar.',
+          selfCare:
+            'Carbohidratos complejos (avena, papa, arroz integral) para sostener serotonina, magnesio y vitamina B6, caminatas suaves y bajar la autoexigencia.',
+        },
+      ];
+
+      /* =====================================================================
+       2. ESTADO DE LA APLICACIÓN Y SESIÓN POCKETBASE
+       ===================================================================== */
+      let state = {
+        faceplate: 'cherry',
+        config: {
+          lastPeriodStart: '',
+          cycleLength: 28,
+          periodLength: 5,
+        },
+        awayMessage: '',
+        entries: [],
+      };
+
+      let pbSession = {
+        url: 'http://localhost:8090',
+        email: '',
+        token: '',
+        userId: '',
+        recordId: null,
+        lastSync: '',
+      };
+
+      let formDraft = {
+        date: '',
+        intensity: 0,
+        mood: 3,
+        energy: 3,
+        sleep: 3,
+        pain: 1,
+        symptoms: [],
+        notes: '',
+      };
+
+      let patternSelectedSymptoms = ['Bajón anímico'];
+      let calCurrentMonth = new Date();
+      let cdTrackIndex = 3; // Empieza en track 04 (Lútea)
+      let cdPlaying = false;
+      let modalYesHandler = null;
+
+      /* =====================================================================
+       3. UTILIDADES DE FECHAS Y CÁLCULO DE CICLO
+       ===================================================================== */
+      function formatISO(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function parseISO(str) {
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function shiftDays(d, delta) {
+        const copy = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        copy.setDate(copy.getDate() + delta);
+        return copy;
+      }
+
+      function daysBetween(isoA, isoB) {
+        return Math.round((parseISO(isoB) - parseISO(isoA)) / 86400000);
+      }
+
+      function getCycleStatus(targetISO) {
+        const cycleLen = Math.max(20, Number(state.config.cycleLength) || 28);
+        const periodLen = Math.max(2, Number(state.config.periodLength) || 5);
+        const raw = daysBetween(state.config.lastPeriodStart, targetISO);
+        const offset = ((raw % cycleLen) + cycleLen) % cycleLen;
+        const cycleDay = offset + 1;
+        const daysToNext = cycleLen - offset;
+
+        let phase = PHASE_GUIDES[3]; // Lútea por defecto
+        if (cycleDay <= periodLen) {
+          phase = PHASE_GUIDES[0]; // Menstrual
+        } else if (cycleDay <= Math.round(cycleLen * 0.46)) {
+          phase = PHASE_GUIDES[1]; // Folicular (Días 6-13)
+        } else if (cycleDay <= Math.round(cycleLen * 0.57)) {
+          phase = PHASE_GUIDES[2]; // Ovulatoria (Días 14-16)
+        }
+
+        return { cycleDay, cycleLen, periodLen, daysToNext, phase };
+      }
+
+      /* =====================================================================
+       4. INICIALIZACIÓN Y PERSISTENCIA LOCAL + POCKETBASE
+       ===================================================================== */
+      function bootApp() {
+        const today = new Date();
+        const todayISO = formatISO(today);
+        // Por defecto: último periodo empezó hace 19 días => Día 20/28 => Faltan 9 días
+        const defaultStart = formatISO(shiftDays(today, -19));
+
+        const rawState = localStorage.getItem(STORAGE_KEY);
+        if (rawState) {
+          try {
+            const parsed = JSON.parse(rawState);
+            state = {
+              faceplate: parsed.faceplate || 'cherry',
+              config: {
+                lastPeriodStart: parsed.config?.lastPeriodStart || defaultStart,
+                cycleLength: parsed.config?.cycleLength || 28,
+                periodLength: parsed.config?.periodLength || 5,
+              },
+              awayMessage: parsed.awayMessage || '',
+              entries: Array.isArray(parsed.entries) ? parsed.entries : [],
+            };
+          } catch (e) {
+            state.config.lastPeriodStart = defaultStart;
+          }
+        } else {
+          state.config.lastPeriodStart = defaultStart;
+          saveLocalOnly();
+        }
+
+        const rawPb = localStorage.getItem(PB_AUTH_KEY);
+        if (rawPb) {
+          try {
+            pbSession = { ...pbSession, ...JSON.parse(rawPb) };
+          } catch (e) {}
+        }
+
+        setFaceplate(state.faceplate, false);
+        syncSettingsInputs();
+        syncPocketBaseUI();
+        loadDateIntoForm(todayISO);
+        tickLcdClock();
+        setInterval(tickLcdClock, 15000);
+        renderEverything();
+
+        // Si hay sesión activa de PocketBase, sincronizar al iniciar
+        if (pbSession.token && pbSession.url) {
+          pullFromPocketBase(true);
+        }
+      }
+
+      function saveLocalOnly() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      async function saveAndSync() {
+        saveLocalOnly();
+        if (pbSession.token && pbSession.url && pbSession.userId) {
+          await pushToPocketBase();
+        }
+      }
+
+      function tickLcdClock() {
+        const now = new Date();
+        document.getElementById('lcd-time').textContent =
+          `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      }
+
+      /* =====================================================================
+       5. CARCASAS ("COLOR VARIATION") Y NAVEGACIÓN DE PESTAÑAS
+       ===================================================================== */
+      const FACEPLATE_ORDER = ['cherry', 'titanium', 'jelly', 'nokia'];
+
+      function setFaceplate(fpName, persist = true) {
+        state.faceplate = fpName;
+        document.documentElement.setAttribute('data-theme', fpName);
+        document.querySelectorAll('[data-fp]').forEach((btn) => {
+          btn.classList.toggle(
+            'active',
+            btn.getAttribute('data-fp') === fpName,
+          );
+        });
+        if (persist) saveAndSync();
+      }
+
+      function cycleFaceplate() {
+        const idx = FACEPLATE_ORDER.indexOf(state.faceplate);
+        const next = FACEPLATE_ORDER[(idx + 1) % FACEPLATE_ORDER.length];
+        setFaceplate(next, true);
+        showWinToast(`Carcasa cambiada a: ${next.toUpperCase()} ✨`);
+      }
+
+      function switchTab(tabId) {
+        document
+          .querySelectorAll('.tab-pane')
+          .forEach((p) => p.classList.remove('active'));
+        document.getElementById(`pane-${tabId}`).classList.add('active');
+
+        document.querySelectorAll('[data-ribbon]').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-ribbon') === tabId);
+        });
+
+        document.querySelectorAll('[data-tab-key]').forEach((k) => {
+          k.classList.toggle(
+            'active',
+            k.getAttribute('data-tab-key') === tabId,
+          );
+        });
+
+        if (tabId === 'fases') renderPhaseGuides();
+        if (tabId === 'patrones') renderPatternLab();
+        if (tabId === 'calendario') renderMonthCalendar();
+      }
+
+      /* =====================================================================
+       6. PANTALLA LCD, TAMAGOTCHI PIXELADO, CD PLAYER Y AIM AWAY MESSAGE
+       ===================================================================== */
+      function getTamagotchiSVG(phaseId) {
+        if (phaseId === 'menstrual') {
+          // Mascota con bolsita de calor / corazón
+          return `<svg viewBox="0 0 16 16" width="56" height="56" shape-rendering="crispEdges">
+          <rect x="4" y="2" width="8" height="2" fill="#1c2b16"/>
+          <rect x="2" y="4" width="12" height="8" fill="#1c2b16"/>
+          <rect x="4" y="12" width="8" height="2" fill="#1c2b16"/>
+          <rect x="4" y="5" width="8" height="6" fill="#9ab08a"/>
+          <rect x="5" y="7" width="2" height="1" fill="#1c2b16"/>
+          <rect x="9" y="7" width="2" height="1" fill="#1c2b16"/>
+          <rect x="7" y="9" width="2" height="1" fill="#1c2b16"/>
+          <rect x="12" y="2" width="2" height="2" fill="#1c2b16"/>
+        </svg>`;
+        }
+        if (phaseId === 'folicular') {
+          // Mascota con flor en la cabeza
+          return `<svg viewBox="0 0 16 16" width="56" height="56" shape-rendering="crispEdges">
+          <rect x="7" y="1" width="2" height="2" fill="#1c2b16"/>
+          <rect x="5" y="2" width="6" height="1" fill="#1c2b16"/>
+          <rect x="4" y="4" width="8" height="2" fill="#1c2b16"/>
+          <rect x="2" y="6" width="12" height="6" fill="#1c2b16"/>
+          <rect x="4" y="12" width="8" height="2" fill="#1c2b16"/>
+          <rect x="4" y="6" width="8" height="5" fill="#9ab08a"/>
+          <rect x="5" y="7" width="1" height="2" fill="#1c2b16"/>
+          <rect x="10" y="7" width="1" height="2" fill="#1c2b16"/>
+          <rect x="6" y="9" width="4" height="1" fill="#1c2b16"/>
+        </svg>`;
+        }
+        if (phaseId === 'ovulatoria') {
+          // Mascota radiante con destellos estrella
+          return `<svg viewBox="0 0 16 16" width="56" height="56" shape-rendering="crispEdges">
+          <rect x="1" y="2" width="2" height="2" fill="#1c2b16"/>
+          <rect x="13" y="2" width="2" height="2" fill="#1c2b16"/>
+          <rect x="4" y="3" width="8" height="2" fill="#1c2b16"/>
+          <rect x="2" y="5" width="12" height="7" fill="#1c2b16"/>
+          <rect x="4" y="12" width="8" height="2" fill="#1c2b16"/>
+          <rect x="4" y="5" width="8" height="6" fill="#9ab08a"/>
+          <rect x="5" y="6" width="2" height="2" fill="#1c2b16"/>
+          <rect x="9" y="6" width="2" height="2" fill="#1c2b16"/>
+          <rect x="6" y="9" width="4" height="1" fill="#1c2b16"/>
+          <rect x="7" y="10" width="2" height="1" fill="#1c2b16"/>
+        </svg>`;
+        }
+        // Lútea: Mascota con media luna y ojitos tiernos
+        return `<svg viewBox="0 0 16 16" width="56" height="56" shape-rendering="crispEdges">
+        <rect x="4" y="3" width="8" height="2" fill="#1c2b16"/>
+        <rect x="2" y="5" width="12" height="7" fill="#1c2b16"/>
+        <rect x="4" y="12" width="8" height="2" fill="#1c2b16"/>
+        <rect x="4" y="5" width="8" height="6" fill="#9ab08a"/>
+        <rect x="5" y="7" width="1" height="2" fill="#1c2b16"/>
+        <rect x="10" y="7" width="1" height="2" fill="#1c2b16"/>
+        <rect x="7" y="9" width="2" height="1" fill="#1c2b16"/>
+        <rect x="12" y="1" width="2" height="3" fill="#1c2b16"/>
+        <rect x="13" y="2" width="2" height="1" fill="#1c2b16"/>
+      </svg>`;
+      }
+
+      function updateGadgetDisplay() {
+        const todayISO = formatISO(new Date());
+        const st = getCycleStatus(todayISO);
+
+        document.getElementById('lcd-day-text').textContent =
+          `DÍA ${st.cycleDay} / ${st.cycleLen}`;
+        document.getElementById('lcd-phase-pill').textContent =
+          st.phase.name.toUpperCase();
+        document.getElementById('lcd-tama-box').innerHTML = getTamagotchiSVG(
+          st.phase.id,
+        );
+
+        const dLabel = st.daysToNext === 1 ? '1 DÍA' : `${st.daysToNext} DÍAS`;
+        document.getElementById('lcd-countdown-banner').textContent =
+          `${dLabel} PARA PRÓXIMO PERIODO`;
+        document.getElementById('lcd-status-ticker').textContent =
+          st.phase.lcdNote;
+
+        // AIM Away Message
+        document.getElementById('aim-away-text').value =
+          state.awayMessage || st.phase.awayDefault;
+
+        // Track de CD Player
+        document.getElementById('cd-track-display').textContent =
+          PHASE_GUIDES[cdTrackIndex].track;
+      }
+
+      function cdPlay() {
+        cdPlaying = true;
+        document.getElementById('cd-disc-visual').classList.add('spinning');
+        showWinToast(`Reproduciendo ${PHASE_GUIDES[cdTrackIndex].track} 💿`);
+      }
+
+      function cdPause() {
+        cdPlaying = false;
+        document.getElementById('cd-disc-visual').classList.remove('spinning');
+      }
+
+      function cdNext() {
+        cdTrackIndex = (cdTrackIndex + 1) % PHASE_GUIDES.length;
+        document.getElementById('cd-track-display').textContent =
+          PHASE_GUIDES[cdTrackIndex].track;
+        if (cdPlaying)
+          showWinToast(`Pista: ${PHASE_GUIDES[cdTrackIndex].track}`);
+      }
+
+      function saveAimMessage() {
+        state.awayMessage = document.getElementById('aim-away-text').value;
+        saveAndSync();
+        showWinToast('AIM Away Message guardado 💬');
+      }
+
+      function resetAimMessage() {
+        state.awayMessage = '';
+        saveAndSync();
+        updateGadgetDisplay();
+        showWinToast('Away Message restaurado a tu fase actual');
+      }
+
+      /* =====================================================================
+       7. PESTAÑA 1: REGISTRO DIARIO
+       ===================================================================== */
+      function loadDateIntoForm(isoDate) {
+        const target = isoDate || formatISO(new Date());
+        document.getElementById('reg-date').value = target;
+        const found = state.entries.find((e) => e.date === target);
+
+        if (found) {
+          formDraft = {
+            date: found.date,
+            intensity: found.intensity ?? 0,
+            mood: found.mood ?? 3,
+            energy: found.energy ?? 3,
+            sleep: found.sleep ?? 3,
+            pain: found.pain ?? 1,
+            symptoms: [...(found.symptoms || [])],
+            notes: found.notes || '',
+          };
+        } else {
+          formDraft = {
+            date: target,
+            intensity: 0,
+            mood: 3,
+            energy: 3,
+            sleep: 3,
+            pain: 1,
+            symptoms: [],
+            notes: '',
+          };
+        }
+
+        document.getElementById('reg-notes').value = formDraft.notes;
+        renderDailyControls();
+      }
+
+      function renderDailyControls() {
+        const st = getCycleStatus(formDraft.date);
+        document.getElementById('daily-cycle-badge').textContent =
+          `DÍA ${st.cycleDay}/${st.cycleLen} · ${st.phase.name.toUpperCase()}`;
+
+        // Intensidad 0-5
+        document.getElementById('intensity-grid-box').innerHTML =
+          INTENSITY_OPTIONS.map(
+            (opt) => `
+        <button type="button" class="int-btn ${formDraft.intensity === opt.val ? 'selected' : ''}" onclick="pickIntensity(${opt.val})">
+          <div class="font-pixel" style="font-size:0.6rem; opacity:0.85;">${opt.code}</div>
+          <div style="font-weight:700; font-size:0.82rem;">${opt.label}</div>
+        </button>
+      `,
+          ).join('');
+
+        // 4 Medidores LCD 1-5
+        document.getElementById('meters-grid-box').innerHTML = METERS.map(
+          (m) => {
+            const val = formDraft[m.key];
+            const segs = [1, 2, 3, 4, 5]
+              .map(
+                (n) => `
+          <button type="button" class="m-seg ${n <= val ? 'filled' : ''}" onclick="pickMeter('${m.key}', ${n})">${n}</button>
+        `,
+              )
+              .join('');
+            return `
+          <div class="meter-box">
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:700;">
+              <span>${m.label}</span>
+              <span class="font-pixel" style="font-size:0.64rem; color:var(--accent-primary);">${val}/5</span>
+            </div>
+            <div class="meter-segs">${segs}</div>
+            <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:#64748b; margin-top:4px;">
+              <span>${m.minTxt}</span><span>${m.maxTxt}</span>
+            </div>
+          </div>
+        `;
+          },
+        ).join('');
+
+        // 4 Categorías de Síntomas
+        document.getElementById('symptoms-4cat-box').innerHTML =
+          SYMPTOM_GROUPS.map(
+            (g) => `
+        <div class="sym-cat-title">${g.title}</div>
+        <div class="chips-flex">
+          ${g.list
+            .map((sym) => {
+              const on = formDraft.symptoms.includes(sym);
+              return `<button type="button" class="sym-pill ${on ? 'active' : ''}" onclick="toggleDraftSym('${sym.replace(/'/g, "\\'")}')">${sym}</button>`;
+            })
+            .join('')}
+        </div>
+      `,
+          ).join('');
+      }
+
+      function pickIntensity(v) {
+        formDraft.intensity = v;
+        renderDailyControls();
+      }
+
+      function pickMeter(key, v) {
+        formDraft[key] = v;
+        renderDailyControls();
+      }
+
+      function toggleDraftSym(sym) {
+        const idx = formDraft.symptoms.indexOf(sym);
+        if (idx >= 0) formDraft.symptoms.splice(idx, 1);
+        else formDraft.symptoms.push(sym);
+        renderDailyControls();
+      }
+
+      function markPeriodStartedToday() {
+        const selectedDate =
+          document.getElementById('reg-date').value || formatISO(new Date());
+        state.config.lastPeriodStart = selectedDate;
+        formDraft.intensity = Math.max(2, formDraft.intensity);
+        syncSettingsInputs();
+        saveAndSync();
+        renderEverything();
+        showWinToast(
+          `¡Periodo iniciado el ${selectedDate}! Día 1 actualizado 🍒`,
+        );
+      }
+
+      function resetCurrentForm() {
+        formDraft.intensity = 0;
+        formDraft.mood = 3;
+        formDraft.energy = 3;
+        formDraft.sleep = 3;
+        formDraft.pain = 1;
+        formDraft.symptoms = [];
+        formDraft.notes = '';
+        document.getElementById('reg-notes').value = '';
+        renderDailyControls();
+      }
+
+      function saveDailyEntry() {
+        const dateStr =
+          document.getElementById('reg-date').value || formatISO(new Date());
+        formDraft.date = dateStr;
+        formDraft.notes = document.getElementById('reg-notes').value.trim();
+
+        const item = { ...formDraft, symptoms: [...formDraft.symptoms] };
+        const idx = state.entries.findIndex((e) => e.date === dateStr);
+        if (idx >= 0) state.entries[idx] = item;
+        else state.entries.push(item);
+
+        state.entries.sort((a, b) => b.date.localeCompare(a.date));
+        saveAndSync();
+        renderEverything();
+        showWinToast(`Registro del ${dateStr} guardado ✨`);
+      }
+
+      function removeEntry(isoDate) {
+        openWinModal(`¿Eliminar el registro del ${isoDate}?`, () => {
+          state.entries = state.entries.filter((e) => e.date !== isoDate);
+          saveAndSync();
+          renderEverything();
+          showWinToast('Registro eliminado');
+        });
+      }
+
+      function renderRecentLogs() {
+        const box = document.getElementById('recent-logs-box');
+        document.getElementById('entries-count-tag').textContent =
+          `${state.entries.length} ENTRADAS`;
+
+        if (state.entries.length === 0) {
+          box.innerHTML = `<p style="font-size:0.84rem; color:#64748b;">No hay registros todavía. Guarda tu primer día arriba o presiona la tecla <strong>[5] DEMO</strong> del teléfono para probar con 3 meses de datos.</p>`;
+          return;
+        }
+
+        box.innerHTML = state.entries
+          .slice(0, 8)
+          .map((e) => {
+            const st = getCycleStatus(e.date);
+            const intLbl = (
+              INTENSITY_OPTIONS[e.intensity] || INTENSITY_OPTIONS[0]
+            ).label;
+            return `
+          <div style="border:1px solid #cbd5e1; border-radius:9px; padding:9px 11px; margin-bottom:8px; background:#f8fafc;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <div>
+                <strong class="font-pixel" style="font-size:0.68rem;">${e.date}</strong>
+                <span style="font-size:0.76rem; color:var(--accent-primary); font-weight:700; margin-left:6px;">
+                  Día ${st.cycleDay} · ${st.phase.name}
+                </span>
+              </div>
+              <div style="display:flex; gap:5px;">
+                <button type="button" class="win98-push" onclick="loadDateIntoForm('${e.date}')">Editar</button>
+                <button type="button" class="win98-push" style="color:#9f1239;" onclick="removeEntry('${e.date}')">×</button>
+              </div>
+            </div>
+            <div style="font-size:0.78rem; color:#334155; margin-top:4px;">
+              Sangrado: <strong>${intLbl}</strong> · Ánimo: <strong>${e.mood}/5</strong> · Energía: <strong>${e.energy}/5</strong> · Sueño: <strong>${e.sleep}/5</strong> · Dolor: <strong>${e.pain}/5</strong>
+            </div>
+            ${e.symptoms?.length ? `<div style="margin-top:5px; display:flex; flex-wrap:wrap; gap:4px;">${e.symptoms.map((s) => `<span style="background:#ffe4e6; border:1px solid #fda4af; border-radius:999px; padding:1px 7px; font-size:0.72rem; font-weight:600;">${s}</span>`).join('')}</div>` : ''}
+            ${e.notes ? `<div style="margin-top:4px; font-size:0.78rem; font-style:italic; color:#475569;">"${esc(e.notes)}"</div>` : ''}
+          </div>
+        `;
+          })
+          .join('');
+      }
+
+      /* =====================================================================
+       8. PESTAÑA 2: GUÍA DE FASES (360° PHASE VIEW)
+       ===================================================================== */
+      function renderPhaseGuides() {
+        const todaySt = getCycleStatus(formatISO(new Date()));
+        document.getElementById('phases-spec-list').innerHTML =
+          PHASE_GUIDES.map((p) => {
+            const isCurrent = p.id === todaySt.phase.id;
+            return `
+          <article class="phase-card ${isCurrent ? 'active-stage' : ''}">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="phase-num-circle">${p.num}</span>
+                <div>
+                  <h3 class="font-tech" style="font-size:1.1rem; font-weight:700;">
+                    ${p.name} <span style="font-size:0.82rem; color:#64748b;">(${p.days})</span>
+                  </h3>
+                  <div class="font-pixel" style="font-size:0.58rem; color:#64748b;">${p.specCode}</div>
+                </div>
+              </div>
+              ${isCurrent ? `<span class="y2k-tag lime">★ ETAPA ACTUAL (DÍA ${todaySt.cycleDay})</span>` : ''}
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;">
+              ${p.hormones.map((h) => `<span class="y2k-tag">${h}</span>`).join('')}
+            </div>
+
+            <div class="phase-grid-info">
+              <div class="info-subbox">
+                <h4>🧠 CUERPO &amp; CEREBRO</h4>
+                <p>${p.bodyBrain}</p>
+              </div>
+              <div class="info-subbox">
+                <h4>📋 SÍNTOMAS FRECUENTES</h4>
+                <p>${p.freqSymptoms}</p>
+              </div>
+              <div class="info-subbox" style="grid-column: 1 / -1;">
+                <h4>🍒 AUTOCUIDADO, ALIMENTACIÓN &amp; MOVIMIENTO</h4>
+                <p>${p.selfCare}</p>
+              </div>
+            </div>
+          </article>
+        `;
+          }).join('');
+      }
+
+      /* =====================================================================
+       9. PESTAÑA 3: PATRONES & FILTROS (PATTERN LAB)
+       ===================================================================== */
+      function renderPatternLab() {
+        const allSyms = SYMPTOM_GROUPS.flatMap((g) => g.list);
+        document.getElementById('pattern-chips-box').innerHTML = allSyms
+          .map((sym) => {
+            const active = patternSelectedSymptoms.includes(sym);
+            return `<button type="button" class="sym-pill ${active ? 'active' : ''}" onclick="togglePatternSym('${sym.replace(/'/g, "\\'")}')">${sym}</button>`;
+          })
+          .join('');
+
+        const mode = document.getElementById('filter-mode').value;
+        const rangeVal = document.getElementById('filter-range').value;
+        const cutoffDate =
+          rangeVal === 'all'
+            ? null
+            : formatISO(shiftDays(new Date(), -Number(rangeVal) * 30));
+
+        const pool = cutoffDate
+          ? state.entries.filter((e) => e.date >= cutoffDate)
+          : state.entries;
+
+        const matched = pool.filter((e) => {
+          if (patternSelectedSymptoms.length === 0) return true;
+          const list = e.symptoms || [];
+          return mode === 'all'
+            ? patternSelectedSymptoms.every((s) => list.includes(s))
+            : patternSelectedSymptoms.some((s) => list.includes(s));
+        });
+
+        const out = document.getElementById('pattern-output-box');
+
+        if (pool.length === 0) {
+          out.innerHTML = `<div class="dotted-card"><p style="font-size:0.85rem; color:#475569;">No hay registros en este rango de tiempo. Carga datos o usa la tecla <strong>[5] DEMO</strong> para explorar patrones.</p></div>`;
+          return;
+        }
+
+        const dayCounts = new Array(28).fill(0);
+        const coMap = {};
+        const matchedDays = [];
+
+        matched.forEach((e) => {
+          const st = getCycleStatus(e.date);
+          const idx = Math.min(27, Math.max(0, st.cycleDay - 1));
+          dayCounts[idx]++;
+          matchedDays.push(st.cycleDay);
+
+          (e.symptoms || []).forEach((s) => {
+            if (!patternSelectedSymptoms.includes(s)) {
+              coMap[s] = (coMap[s] || 0) + 1;
+            }
+          });
+        });
+
+        const maxBar = Math.max(1, ...dayCounts);
+        const coTop = Object.entries(coMap)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 6)
+          .map(([sym, count]) => ({
+            sym,
+            count,
+            pct: matched.length
+              ? Math.round((count / matched.length) * 100)
+              : 0,
+          }));
+
+        const pctTotal = Math.round((matched.length / pool.length) * 100);
+        const minD = matchedDays.length ? Math.min(...matchedDays) : '-';
+        const maxD = matchedDays.length ? Math.max(...matchedDays) : '-';
+
+        out.innerHTML = `
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="dotted-card" style="margin-bottom:0;">
+            <div class="y2k-tag" style="margin-bottom:6px;">FRECUENCIA DETECTADA</div>
+            <div class="font-tech" style="font-size:1.7rem; font-weight:700; color:var(--accent-primary);">
+              ${matched.length} días <span style="font-size:0.9rem; color:#475569;">(${pctTotal}% del rango)</span>
+            </div>
+            <div style="font-size:0.78rem; color:#475569; margin-top:4px;">
+              ${matched.length ? `Ventana habitual: Días ${minD} a ${maxD} del ciclo` : 'Sin coincidencias para este filtro'}
+            </div>
+          </div>
+
+          <div class="dotted-card" style="margin-bottom:0;">
+            <div class="y2k-tag" style="margin-bottom:6px;">MOTOR DE CO-OCURRENCIA</div>
+            <div style="font-size:0.78rem; color:#1e293b;">
+              ${
+                coTop.length
+                  ? coTop
+                      .map(
+                        (c) =>
+                          `<span style="display:inline-block; background:#f1f5f9; border:1px solid #64748b; border-radius:6px; padding:2px 7px; margin:2px; font-weight:600;">${c.sym}: <strong>${c.pct}%</strong></span>`,
+                      )
+                      .join('')
+                  : '<span style="color:#64748b;">Selecciona síntomas arriba para ver qué otros aparecen juntos.</span>'
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="dotted-card">
+          <div class="dotted-card-head">
+            <h2 class="card-h2">📊 Frecuencia por Día del Ciclo (Día 1 a Día 28)</h2>
+            <span class="y2k-tag">28-DAY HISTOGRAM</span>
+          </div>
+          <div class="histogram-28">
+            ${dayCounts
+              .map((cnt, i) => {
+                const h =
+                  cnt === 0
+                    ? 4
+                    : Math.max(15, Math.round((cnt / maxBar) * 100));
+                return `
+                <div class="h-col" title="Día ${i + 1}: ${cnt} registro(s)">
+                  <div class="h-bar" style="height:${h}%; opacity:${cnt === 0 ? '0.22' : '1'};"></div>
+                  <span class="h-lbl">${i + 1}</span>
+                </div>
+              `;
+              })
+              .join('')}
+          </div>
+        </div>
+
+        <div class="dotted-card">
+          <div class="dotted-card-head">
+            <h2 class="card-h2">📜 Registros Coincidentes (${matched.length})</h2>
+            <span class="y2k-tag">CHRONOLOGICAL LOG</span>
+          </div>
+          ${
+            matched.length === 0
+              ? `<p style="font-size:0.84rem; color:#64748b;">No hay días que cumplan con los criterios seleccionados.</p>`
+              : matched
+                  .map((e) => {
+                    const st = getCycleStatus(e.date);
+                    return `
+                  <div style="border-bottom:1px dashed #cbd5e1; padding:8px 0;">
+                    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
+                      <strong class="font-pixel" style="font-size:0.66rem;">${e.date} · DÍA ${st.cycleDay} (${st.phase.name})</strong>
+                      <span style="font-size:0.75rem; color:#475569;">Ánimo ${e.mood}/5 · Energía ${e.energy}/5</span>
+                    </div>
+                    <div style="margin-top:4px; display:flex; flex-wrap:wrap; gap:4px;">
+                      ${(e.symptoms || [])
+                        .map((s) => {
+                          const hit = patternSelectedSymptoms.includes(s);
+                          return `<span style="background:${hit ? 'var(--accent-primary)' : '#f1f5f9'}; color:${hit ? '#fff' : '#1e293b'}; border:1px solid #64748b; border-radius:999px; padding:1px 7px; font-size:0.72rem; font-weight:600;">${s}</span>`;
+                        })
+                        .join('')}
+                    </div>
+                    ${e.notes ? `<div style="font-size:0.78rem; color:#475569; margin-top:4px; font-style:italic;">"${esc(e.notes)}"</div>` : ''}
+                  </div>
+                `;
+                  })
+                  .join('')
+          }
+        </div>
+      `;
+      }
+
+      function togglePatternSym(sym) {
+        const idx = patternSelectedSymptoms.indexOf(sym);
+        if (idx >= 0) patternSelectedSymptoms.splice(idx, 1);
+        else patternSelectedSymptoms.push(sym);
+        renderPatternLab();
+      }
+
+      function clearPatternChips() {
+        patternSelectedSymptoms = [];
+        renderPatternLab();
+      }
+
+      /* =====================================================================
+       10. PESTAÑA 4: CALENDARIO MENSUAL + CONFIGURACIÓN + POCKETBASE REST
+       ===================================================================== */
+      function stepCalendarMonth(delta) {
+        calCurrentMonth = new Date(
+          calCurrentMonth.getFullYear(),
+          calCurrentMonth.getMonth() + delta,
+          1,
+        );
+        renderMonthCalendar();
+      }
+
+      function renderMonthCalendar() {
+        const y = calCurrentMonth.getFullYear();
+        const m = calCurrentMonth.getMonth();
+        const monthsEs = [
+          'ENERO',
+          'FEBRERO',
+          'MARZO',
+          'ABRIL',
+          'MAYO',
+          'JUNIO',
+          'JULIO',
+          'AGOSTO',
+          'SEPTIEMBRE',
+          'OCTUBRE',
+          'NOVIEMBRE',
+          'DICIEMBRE',
+        ];
+        document.getElementById('cal-title-label').textContent =
+          `${monthsEs[m]} ${y}`;
+
+        const firstDow = (new Date(y, m, 1).getDay() + 6) % 7;
+        const totalDays = new Date(y, m + 1, 0).getDate();
+        const todayISO = formatISO(new Date());
+
+        let html = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM']
+          .map((d) => `<div class="cal-dow">${d}</div>`)
+          .join('');
+        for (let i = 0; i < firstDow; i++)
+          html += `<div class="cal-day empty"></div>`;
+
+        for (let day = 1; day <= totalDays; day++) {
+          const dISO = formatISO(new Date(y, m, day));
+          const st = getCycleStatus(dISO);
+          const rec = state.entries.find((e) => e.date === dISO);
+          const isToday = dISO === todayISO;
+
+          let marks = '';
+          if (rec) {
+            if (rec.intensity > 0)
+              marks += `<span>${'🍒'.repeat(Math.min(3, rec.intensity))}</span>`;
+            if (rec.symptoms?.length)
+              marks += `<span style="background:#0f172a; color:#fff; border-radius:4px; padding:0 4px; font-family:'Silkscreen',monospace; font-size:0.55rem;">+${rec.symptoms.length}</span>`;
+          } else if (st.phase.id === 'menstrual' && dISO > todayISO) {
+            marks += `<span style="font-size:0.62rem; opacity:0.6;">est.</span>`;
+          }
+
+          html += `
+          <div class="cal-day st-${st.phase.id} ${isToday ? 'today' : ''}" onclick="openDayFromCalendar('${dISO}')">
+            <div style="display:flex; justify-content:space-between; font-family:'Silkscreen',monospace; font-size:0.68rem; font-weight:700;">
+              <span>${day}</span>
+              <span style="font-size:0.54rem; opacity:0.65;">D${st.cycleDay}</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:2px; font-size:0.7rem;">${marks}</div>
+          </div>
+        `;
+        }
+
+        document.getElementById('cal-days-grid').innerHTML = html;
+      }
+
+      function openDayFromCalendar(isoDate) {
+        loadDateIntoForm(isoDate);
+        switchTab('registro');
+        showWinToast(`Cargado ${isoDate} en Registro Diario`);
+      }
+
+      function syncSettingsInputs() {
+        document.getElementById('set-last-start').value =
+          state.config.lastPeriodStart;
+        document.getElementById('set-cycle-len').value =
+          state.config.cycleLength;
+        document.getElementById('set-period-len').value =
+          state.config.periodLength;
+      }
+
+      function saveCycleConfig() {
+        const s = document.getElementById('set-last-start').value;
+        const cl = Number(document.getElementById('set-cycle-len').value) || 28;
+        const pl = Number(document.getElementById('set-period-len').value) || 5;
+        if (s) state.config.lastPeriodStart = s;
+        state.config.cycleLength = Math.min(45, Math.max(20, cl));
+        state.config.periodLength = Math.min(10, Math.max(2, pl));
+        saveAndSync();
+        renderEverything();
+        showWinToast('Configuración de ciclo actualizada');
+      }
+
+      /* =====================================================================
+       11. CLIENTE REST PURO PARA POCKETBASE (SQLITE SELF-HOSTED)
+       ===================================================================== */
+      function syncPocketBaseUI() {
+        document.getElementById('pb-url').value =
+          pbSession.url || 'http://localhost:8090';
+        document.getElementById('pb-email').value = pbSession.email || '';
+
+        const isConnected = Boolean(pbSession.token && pbSession.userId);
+        const badge = document.getElementById('pb-status-badge');
+        const headerPill = document.getElementById('sync-header-pill');
+        const logoutBtn = document.getElementById('pb-logout-btn');
+        const syncLbl = document.getElementById('pb-last-sync-label');
+
+        if (isConnected) {
+          badge.textContent = 'SINCRONIZADO CON POCKETBASE';
+          badge.className = 'y2k-tag lime';
+          headerPill.textContent = 'DB SYNC: ONLINE';
+          headerPill.className = 'y2k-tag lime';
+          logoutBtn.style.display = 'inline-flex';
+          syncLbl.textContent = pbSession.lastSync
+            ? `Última sync: ${pbSession.lastSync}`
+            : 'Conectado';
+        } else {
+          badge.textContent = 'MODO LOCAL';
+          badge.className = 'y2k-tag';
+          headerPill.textContent = 'LOCAL STORAGE MODE';
+          headerPill.className = 'y2k-tag';
+          logoutBtn.style.display = 'none';
+          syncLbl.textContent = '';
+        }
+      }
+
+      function savePbSession() {
+        localStorage.setItem(PB_AUTH_KEY, JSON.stringify(pbSession));
+        syncPocketBaseUI();
+      }
+
+      async function connectAndSyncPocketBase() {
+        const url = document
+          .getElementById('pb-url')
+          .value.trim()
+          .replace(/\/+$/, '');
+        const email = document.getElementById('pb-email').value.trim();
+        const password = document.getElementById('pb-pass').value;
+
+        if (!url || !email || (!password && !pbSession.token)) {
+          showWinToast('Completa URL, Email y Contraseña de PocketBase.');
+          return;
+        }
+
+        try {
+          pbSession.url = url;
+          pbSession.email = email;
+
+          if (password) {
+            const authRes = await fetch(
+              `${url}/api/collections/users/auth-with-password`,
+              {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ identity: email, password }),
+              },
+            );
+            if (!authRes.ok)
+              throw new Error('Credenciales inválidas o servidor inaccesible');
+            const authData = await authRes.json();
+            pbSession.token = authData.token;
+            pbSession.userId = authData.record.id;
+            document.getElementById('pb-pass').value = '';
+          }
+
+          await pullFromPocketBase(false);
+          showWinToast('¡Conectado y sincronizado con PocketBase SQLite! 🗄️✨');
+        } catch (err) {
+          showWinToast(`Error DB: ${err.message}`);
+        }
+      }
+
+      async function pullFromPocketBase(silent = false) {
+        if (!pbSession.token || !pbSession.url) return;
+        try {
+          const filter = encodeURIComponent(`owner="${pbSession.userId}"`);
+          const res = await fetch(
+            `${pbSession.url}/api/collections/cycle_data/records?filter=${filter}`,
+            {
+              headers: { Authorization: pbSession.token },
+            },
+          );
+          if (!res.ok) throw new Error('No se pudo leer cycle_data');
+          const data = await res.json();
+
+          if (data.items && data.items.length > 0) {
+            const remote = data.items[0];
+            pbSession.recordId = remote.id;
+            if (remote.payload && Array.isArray(remote.payload.entries)) {
+              state = {
+                faceplate: remote.payload.faceplate || state.faceplate,
+                config: remote.payload.config || state.config,
+                awayMessage: remote.payload.awayMessage || '',
+                entries: remote.payload.entries,
+              };
+              saveLocalOnly();
+              setFaceplate(state.faceplate, false);
+              syncSettingsInputs();
+              loadDateIntoForm(
+                document.getElementById('reg-date').value ||
+                  formatISO(new Date()),
+              );
+              renderEverything();
+            }
+          } else {
+            // Primer vínculo: subir datos locales actuales a PocketBase
+            await pushToPocketBase();
+          }
+
+          pbSession.lastSync = new Date().toLocaleTimeString([], {
+            hour: '2-digit',
+            minute: '2-digit',
+          });
+          savePbSession();
+        } catch (err) {
+          if (!silent)
+            showWinToast(`Error al descargar de PocketBase: ${err.message}`);
+        }
+      }
+
+      async function pushToPocketBase() {
+        if (!pbSession.token || !pbSession.url || !pbSession.userId) return;
+        try {
+          const body = JSON.stringify({
+            owner: pbSession.userId,
+            payload: state,
+          });
+
+          let res;
+          if (pbSession.recordId) {
+            res = await fetch(
+              `${pbSession.url}/api/collections/cycle_data/records/${pbSession.recordId}`,
+              {
+                method: 'PATCH',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Authorization: pbSession.token,
+                },
+                body,
+              },
+            );
+          } else {
+            res = await fetch(
+              `${pbSession.url}/api/collections/cycle_data/records`,
+              {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Authorization: pbSession.token,
+                },
+                body,
+              },
+            );
+          }
+
+          if (res.ok) {
+            const savedRec = await res.json();
+            pbSession.recordId = savedRec.id;
+            pbSession.lastSync = new Date().toLocaleTimeString([], {
+              hour: '2-digit',
+              minute: '2-digit',
+            });
+            savePbSession();
+          }
+        } catch (err) {
+          // Si falla la red, conserva el guardado local intacto
+        }
+      }
+
+      function disconnectPocketBase() {
+        pbSession.token = '';
+        pbSession.userId = '';
+        pbSession.recordId = null;
+        pbSession.lastSync = '';
+        savePbSession();
+        showWinToast('Desconectado de PocketBase (Modo Local activo)');
+      }
+
+      /* =====================================================================
+       12. EXPORTAR JSON / CSV, IMPORTAR Y DATOS DEMO (3 MESES)
+       ===================================================================== */
+      function downloadJSON() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], {
+          type: 'application/json',
+        });
+        triggerFileSave(blob, `redgloss-backup-${formatISO(new Date())}.json`);
+        showWinToast('Respaldo JSON exportado 💾');
+      }
+
+      function uploadJSON(ev) {
+        const f = ev.target.files?.[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const obj = JSON.parse(e.target.result);
+            if (!obj || !Array.isArray(obj.entries)) throw new Error();
+            state = {
+              faceplate: obj.faceplate || state.faceplate,
+              config: obj.config || state.config,
+              awayMessage: obj.awayMessage || '',
+              entries: obj.entries,
+            };
+            saveAndSync();
+            setFaceplate(state.faceplate, false);
+            syncSettingsInputs();
+            loadDateIntoForm(formatISO(new Date()));
+            renderEverything();
+            showWinToast(`Importados ${state.entries.length} registros ✨`);
+          } catch (err) {
+            showWinToast('Archivo JSON inválido.');
+          }
+        };
+        reader.readAsText(f);
+        ev.target.value = '';
+      }
+
+      function downloadCSV() {
+        const cols = [
+          'Fecha',
+          'Dia_Ciclo',
+          'Fase',
+          'Intensidad_0_5',
+          'Animo',
+          'Energia',
+          'Sueno',
+          'Dolor',
+          'Sintomas',
+          'Notas',
+        ];
+        const lines = state.entries.map((e) => {
+          const st = getCycleStatus(e.date);
+          return [
+            e.date,
+            st.cycleDay,
+            st.phase.name,
+            e.intensity,
+            e.mood,
+            e.energy,
+            e.sleep,
+            e.pain,
+            `"${(e.symptoms || []).join('; ')}"`,
+            `"${(e.notes || '').replace(/"/g, '""')}"`,
+          ].join(',');
+        });
+        const blob = new Blob(
+          ['\uFEFF' + [cols.join(','), ...lines].join('\n')],
+          { type: 'text/csv;charset=utf-8;' },
+        );
+        triggerFileSave(blob, `redgloss-data-${formatISO(new Date())}.csv`);
+        showWinToast('CSV exportado 📊');
+      }
+
+      function triggerFileSave(blob, name) {
+        const u = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = u;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(u);
+      }
+
+      function loadDemoDataConfirm() {
+        openWinModal(
+          '¿Cargar 3 meses de datos de demostración para probar gráficos y filtros de patrones?',
+          () => {
+            const today = new Date();
+            const starts = [-103, -75, -47, -19]; // Hoy = Día 20 (9 días para próximo periodo)
+            const demo = [];
+
+            starts.forEach((off, idx) => {
+              const base = shiftDays(today, off);
+              demo.push({
+                date: formatISO(shiftDays(base, 0)),
+                intensity: 4,
+                mood: 2,
+                energy: 2,
+                sleep: 3,
+                pain: 4,
+                symptoms: [
+                  'Cólicos abdominales',
+                  'Dolor lumbar',
+                  'Cansancio / Fatiga',
+                  'Sensibilidad emocional',
+                ],
+                notes: `Día 1 ciclo #${idx + 1}. Descanso y bolsa de calor.`,
+              });
+              demo.push({
+                date: formatISO(shiftDays(base, 2)),
+                intensity: 2,
+                mood: 3,
+                energy: 3,
+                sleep: 4,
+                pain: 2,
+                symptoms: ['Cansancio / Fatiga', 'Antojos dulces'],
+                notes: 'Bajando molestias.',
+              });
+              demo.push({
+                date: formatISO(shiftDays(base, 8)),
+                intensity: 0,
+                mood: 5,
+                energy: 4,
+                sleep: 4,
+                pain: 1,
+                symptoms: [
+                  'Motivación alta',
+                  'Piel luminosa',
+                  'Energía explosiva',
+                ],
+                notes: 'Mucha claridad mental.',
+              });
+              demo.push({
+                date: formatISO(shiftDays(base, 13)),
+                intensity: 0,
+                mood: 5,
+                energy: 5,
+                sleep: 4,
+                pain: 1,
+                symptoms: ['Sociable', 'Libido alta', 'Piel luminosa'],
+                notes: 'Pico ovulatorio.',
+              });
+              demo.push({
+                date: formatISO(shiftDays(base, 19)),
+                intensity: 0,
+                mood: 2,
+                energy: 2,
+                sleep: 3,
+                pain: 1,
+                symptoms: [
+                  'Bajón anímico',
+                  'Sensibilidad emocional',
+                  'Hinchazón abdominal',
+                  'Antojos dulces',
+                ],
+                notes: 'Bajón anímico recurrente a 9 días del próximo periodo.',
+              });
+              if (off < -19) {
+                demo.push({
+                  date: formatISO(shiftDays(base, 24)),
+                  intensity: 0,
+                  mood: 2,
+                  energy: 2,
+                  sleep: 2,
+                  pain: 2,
+                  symptoms: [
+                    'Irritabilidad',
+                    'Sensibilidad en pechos',
+                    'Brotes de acné',
+                  ],
+                  notes: 'Recta final premenstrual.',
+                });
+              }
+            });
+
+            state.config.lastPeriodStart = formatISO(shiftDays(today, -19));
+            state.config.cycleLength = 28;
+            state.config.periodLength = 5;
+            state.entries = demo.sort((a, b) => b.date.localeCompare(a.date));
+
+            saveAndSync();
+            syncSettingsInputs();
+            loadDateIntoForm(formatISO(today));
+            renderEverything();
+            showWinToast('3 meses de datos demo cargados ✨');
+          },
+        );
+      }
+
+      /* =====================================================================
+       13. TOAST, MODAL Y RENDER GLOBAL
+       ===================================================================== */
+      let toastTimeout = null;
+      function showWinToast(text) {
+        document.getElementById('win-toast-body').textContent = text;
+        const box = document.getElementById('win-toast');
+        box.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => box.classList.remove('show'), 3300);
+      }
+
+      function closeToast() {
+        document.getElementById('win-toast').classList.remove('show');
+      }
+
+      function openWinModal(msg, onYes) {
+        document.getElementById('win-modal-msg').textContent = msg;
+        modalYesHandler = onYes;
+        document.getElementById('win-modal').classList.add('open');
+      }
+
+      function closeModal() {
+        document.getElementById('win-modal').classList.remove('open');
+        modalYesHandler = null;
+      }
+
+      document.getElementById('win-modal-ok').addEventListener('click', () => {
+        if (modalYesHandler) modalYesHandler();
+        closeModal();
+      });
+
+      function esc(s) {
+        return s.replace(
+          /[&<>"']/g,
+          (ch) =>
+            ({
+              '&': '&amp;',
+              '<': '&lt;',
+              '>': '&gt;',
+              '"': '&quot;',
+              "'": '&#39;',
+            })[ch],
+        );
+      }
+
+      function renderEverything() {
+        updateGadgetDisplay();
+        renderDailyControls();
+        renderRecentLogs();
+        renderPhaseGuides();
+        renderPatternLab();
+        renderMonthCalendar();
+      }
+
+      window.addEventListener('DOMContentLoaded', bootApp);
+    </script>
+  </body>
+</html>
